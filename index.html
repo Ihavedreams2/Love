@@ -1,0 +1,4154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 — Our Couple Vault</title>
+  <meta name="theme-color" content="#2B070E" />
+
+  <!-- Google Fonts: Script, Editorial Serif, and Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Tajawal:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-deep: #1e0409;
+      --bg-burgundy: #2b070e;
+      --bg-wine: #4a0d18;
+      --cream: #f7f1e8;
+      --cream-warm: #efe6d8;
+      --gold: #d4af37;
+      --gold-light: #edd382;
+      --gold-dim: rgba(212, 175, 55, 0.35);
+      --gold-subtle: rgba(212, 175, 55, 0.16);
+      --ink: #3a0b14;
+      --ink-soft: rgba(58, 11, 20, 0.72);
+      --text-light: #f7f1e8;
+      --text-muted: rgba(247, 241, 232, 0.68);
+      --danger: #f08c9d;
+
+      --font-script: 'Great Vibes', cursive;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-card: 0 28px 70px rgba(8, 1, 3, 0.55), 0 8px 24px rgba(8, 1, 3, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Deep velvety burgundy atmospheric backdrop */
+    body {
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 15%, rgba(120, 22, 42, 0.42), transparent 70%),
+        radial-gradient(ellipse 70% 60% at 50% 95%, rgba(212, 175, 55, 0.08), transparent 65%),
+        linear-gradient(160deg, #1b0308 0%, var(--bg-burgundy) 40%, var(--bg-wine) 78%, #26060c 100%);
+    }
+
+    /* Subtle editorial film grain */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient vignette */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: radial-gradient(circle at center, transparent 42%, rgba(10, 1, 3, 0.62) 100%);
+    }
+
+    /* Fullscreen canvases */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* App frame */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Floating ambient sound toggle visible on all screens */
+    .floating-sound-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(30, 4, 9, 0.68);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .floating-sound-btn:hover {
+      border-color: var(--gold-light);
+      background: rgba(74, 13, 24, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .floating-sound-btn:active {
+      transform: scale(0.96);
+    }
+
+    .floating-sound-btn .eq-bars {
+      opacity: 0.45;
+    }
+
+    .floating-sound-btn.is-playing .eq-bars {
+      opacity: 1;
+    }
+
+    .floating-sound-btn.is-playing .eq-bars span:nth-child(1) { animation: eq 0.9s ease-in-out infinite; }
+    .floating-sound-btn.is-playing .eq-bars span:nth-child(2) { animation: eq 0.7s ease-in-out infinite 0.15s; }
+    .floating-sound-btn.is-playing .eq-bars span:nth-child(3) { animation: eq 1.1s ease-in-out infinite 0.3s; }
+    .floating-sound-btn.is-playing .eq-bars span:nth-child(4) { animation: eq 0.8s ease-in-out infinite 0.2s; }
+
+    .floating-sound-btn.needs-tap {
+      animation: goldPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Floating Language Toggle (EN / عربي) */
+    .floating-lang-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: max(14px, env(safe-area-inset-left));
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(30, 4, 9, 0.68);
+      color: var(--gold-light);
+      font-family: 'Tajawal', var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .floating-lang-btn:hover {
+      border-color: var(--gold-light);
+      background: rgba(74, 13, 24, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .floating-lang-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ============================================================
+       ARABIC (RTL) TYPOGRAPHY & MIRRORING
+       ============================================================ */
+    html[dir="rtl"] {
+      --font-script: 'Aref Ruqaa', 'Amiri', serif;
+      --font-display: 'Amiri', Georgia, serif;
+      --font-serif: 'Amiri', Georgia, serif;
+      --font-sans: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[dir="rtl"] .eyebrow,
+    html[dir="rtl"] .time-label,
+    html[dir="rtl"] .btn-gold,
+    html[dir="rtl"] .btn-burgundy,
+    html[dir="rtl"] .unlock-trigger,
+    html[dir="rtl"] .floating-sound-btn,
+    html[dir="rtl"] .jump-pill,
+    html[dir="rtl"] .shuffle-btn,
+    html[dir="rtl"] .text-link-btn,
+    html[dir="rtl"] .track-label,
+    html[dir="rtl"] .letter-date,
+    html[dir="rtl"] .letter-signature,
+    html[dir="rtl"] .polaroid-stamp,
+    html[dir="rtl"] .flip-front-tap,
+    html[dir="rtl"] .wax-seal-hint,
+    html[dir="rtl"] .wish-submit,
+    html[dir="rtl"] .auto-note,
+    html[dir="rtl"] .footer-sign,
+    html[dir="rtl"] .counter-text {
+      letter-spacing: 0 !important;
+      text-transform: none;
+    }
+
+    html[dir="rtl"] .eyebrow,
+    html[dir="rtl"] .jump-pill,
+    html[dir="rtl"] .wish-submit,
+    html[dir="rtl"] .shuffle-btn,
+    html[dir="rtl"] .unlock-trigger,
+    html[dir="rtl"] .btn-gold,
+    html[dir="rtl"] .btn-burgundy {
+      font-size: 0.82rem;
+    }
+
+    html[dir="rtl"] .letter-card,
+    html[dir="rtl"] .music-player,
+    html[dir="rtl"] .wish-list {
+      text-align: right;
+    }
+
+    html[dir="rtl"] .letter-date,
+    html[dir="rtl"] .letter-signature-wrap {
+      text-align: left;
+    }
+
+    html[dir="rtl"] .letter-divider {
+      margin: 22px auto 14px 0;
+    }
+
+    html[dir="rtl"] .letter-divider::before {
+      background: linear-gradient(270deg, transparent, rgba(212, 175, 55, 0.65));
+    }
+
+    html[dir="rtl"] .letter-title {
+      padding-left: 0;
+      padding-right: 26px;
+    }
+
+    html[dir="rtl"] .corner-ribbon-band {
+      left: auto;
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    html[dir="rtl"] .velvet-bow {
+      left: auto;
+      right: -20px;
+      transform: rotate(10deg);
+    }
+
+    html[dir="rtl"] .password-input {
+      padding: 13px 16px 13px 44px;
+    }
+
+    html[dir="rtl"] .toggle-pw {
+      right: auto;
+      left: 10px;
+    }
+
+    html[dir="rtl"] .modal-close {
+      right: auto;
+      left: 16px;
+    }
+
+    html[dir="rtl"] .polaroid-actions {
+      right: auto;
+      left: 18px;
+    }
+
+    html[dir="rtl"] .lightbox-close {
+      right: auto;
+      left: 22px;
+    }
+
+    html[dir="rtl"] .lock-year,
+    html[dir="rtl"] .celebration-year {
+      letter-spacing: 0.04em;
+      padding-left: 0;
+    }
+
+    html[dir="rtl"] .letter-body p,
+    html[dir="rtl"] .polaroid-caption,
+    html[dir="rtl"] .celebration-copy,
+    html[dir="rtl"] .lock-subtitle,
+    html[dir="rtl"] .flip-back p {
+      font-style: normal;
+      line-height: 1.85;
+    }
+
+    /* Sequential screens */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 18px, 0) scale(0.99);
+      transition:
+        opacity 0.65s var(--ease-luxury),
+        transform 0.65s var(--ease-luxury),
+        visibility 0.65s;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .screen.exit {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, -14px, 0) scale(1.01);
+    }
+
+    .screen-inner {
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Ornamental gold dividers */
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.9;
+    }
+
+    .gold-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 160px;
+      margin: 14px auto;
+    }
+
+    .gold-rule::before,
+    .gold-rule::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    }
+
+    .gold-diamond {
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+      flex-shrink: 0;
+    }
+
+    /* Primary luxury button */
+    .btn-gold {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(74, 13, 24, 0.55));
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.35s var(--ease-luxury), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 240, 200, 0.22);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-light);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.34), rgba(74, 13, 24, 0.7));
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38), 0 0 24px rgba(212, 175, 55, 0.22);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-gold svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ============================================================
+       SCREEN 1: 2027 COUNTDOWN LOCK SCREEN
+       ============================================================ */
+    .lock-halo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(460px, 90vw);
+      height: min(460px, 90vw);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      pointer-events: none;
+      box-shadow: inset 0 0 90px rgba(212, 175, 55, 0.05);
+    }
+
+    .lock-halo::before {
+      content: '';
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 175, 55, 0.08);
+    }
+
+    .lock-year {
+      font-family: var(--font-display);
+      font-size: clamp(4.6rem, 19vw, 7.6rem);
+      font-weight: 500;
+      line-height: 0.92;
+      letter-spacing: 0.08em;
+      padding-left: 0.08em;
+      background: linear-gradient(180deg, #fff6de 0%, #e7c96d 48%, #b08824 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.48));
+      user-select: none;
+    }
+
+    .lock-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.1rem, 8vw, 3.1rem);
+      font-weight: 400;
+      color: var(--cream);
+      margin-top: 6px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 410px;
+      margin: 28px auto 26px;
+    }
+
+    .time-unit {
+      position: relative;
+      padding: 16px 6px 13px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 245, 232, 0.07), rgba(30, 4, 9, 0.42));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 245, 220, 0.14);
+    }
+
+    .time-value {
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.75rem, 6.2vw, 2.35rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--cream);
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.2);
+    }
+
+    .time-label {
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.85;
+    }
+
+    .lock-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.08rem, 4vw, 1.24rem);
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 340px;
+      margin: 0 auto 30px;
+    }
+
+    .unlock-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      border: none;
+      padding: 8px 14px;
+      color: rgba(237, 211, 130, 0.62);
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .unlock-trigger:hover {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .unlock-trigger svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0.85;
+    }
+
+    /* ============================================================
+       PASSWORD MODAL
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(16, 2, 5, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-luxury), visibility 0.35s;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 370px;
+      padding: 36px 28px 30px;
+      border-radius: 22px;
+      background: linear-gradient(170deg, #faf5ed 0%, #f1e7d8 100%);
+      color: var(--ink);
+      text-align: center;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65), inset 0 0 0 6px rgba(212, 175, 55, 0.12);
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.4s var(--ease-luxury);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-card.shake {
+      animation: modalShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes modalShake {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(58, 11, 20, 0.12);
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(58, 11, 20, 0.08);
+      color: var(--ink);
+    }
+
+    .modal-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #4a0d18, #2b070e);
+      color: var(--gold-light);
+      box-shadow: 0 8px 18px rgba(43, 7, 14, 0.28);
+    }
+
+    .modal-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .modal-title {
+      font-family: var(--font-script);
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .modal-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    .password-field {
+      position: relative;
+      margin: 22px 0 8px;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(58, 11, 20, 0.22);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .password-input::placeholder {
+      letter-spacing: 0.06em;
+      color: rgba(58, 11, 20, 0.38);
+    }
+
+    .password-input:focus {
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: rgba(58, 11, 20, 0.45);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: color 0.2s ease;
+    }
+
+    .toggle-pw:hover {
+      color: var(--ink);
+    }
+
+    .toggle-pw svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .modal-error {
+      min-height: 20px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: #a61c34;
+      margin-bottom: 12px;
+    }
+
+    .btn-burgundy {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(135deg, #4a0d18 0%, #2b070e 100%);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(43, 7, 14, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn-burgundy:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(43, 7, 14, 0.36);
+    }
+
+    .hint-btn {
+      margin-top: 14px;
+      background: none;
+      border: none;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(212, 175, 55, 0.55);
+      text-underline-offset: 4px;
+    }
+
+    .hint-text {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--ink);
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.35s ease, max-height 0.35s ease;
+    }
+
+    .hint-text.visible {
+      opacity: 0.85;
+      max-height: 60px;
+    }
+
+    /* ============================================================
+       SCREEN 2: HAPPY NEW YEAR 2027 CELEBRATION
+       ============================================================ */
+    .celebration-eyebrow,
+    .celebration-script,
+    .celebration-year,
+    .celebration-copy,
+    .celebration-actions {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.1s var(--ease-luxury), transform 1.1s var(--ease-luxury);
+    }
+
+    #screen-celebration.active .celebration-eyebrow {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.15s;
+    }
+
+    #screen-celebration.active .celebration-script {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.45s;
+    }
+
+    #screen-celebration.active .celebration-year {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.8s;
+    }
+
+    #screen-celebration.active .celebration-copy {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 1.15s;
+    }
+
+    #screen-celebration.active .celebration-actions {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 1.5s;
+    }
+
+    .celebration-script {
+      font-family: var(--font-script);
+      font-size: clamp(3.1rem, 12vw, 4.9rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--cream);
+      text-shadow: 0 8px 34px rgba(212, 175, 55, 0.38);
+      margin-top: 8px;
+    }
+
+    .celebration-year {
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 17vw, 6.8rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
+      margin: 6px 0 18px;
+      background: linear-gradient(180deg, #fff9ea 0%, #f0d681 45%, #b88e25 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    }
+
+    .celebration-copy {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.15rem, 4.2vw, 1.38rem);
+      line-height: 1.6;
+      color: rgba(247, 241, 232, 0.84);
+      max-width: 380px;
+      margin-bottom: 32px;
+    }
+
+    .btn-pulse {
+      animation: goldPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes goldPulse {
+      0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36), 0 0 0 10px rgba(212, 175, 55, 0); }
+    }
+
+    .auto-note {
+      margin-top: 16px;
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(247, 241, 232, 0.45);
+    }
+
+    /* ============================================================
+       SCREEN 3: COMBINED MEMORIES & SECRET MESSAGE PAGE
+       ============================================================ */
+    #screen-vault {
+      justify-content: flex-start;
+      padding: max(64px, calc(env(safe-area-inset-top) + 54px)) 16px max(36px, env(safe-area-inset-bottom));
+      scroll-behavior: smooth;
+    }
+
+    #screen-vault .screen-inner {
+      max-width: 1020px;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: 16px;
+    }
+
+    .vault-topbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .vault-jump-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: rgba(20, 3, 7, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .jump-pill {
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: rgba(247, 241, 232, 0.72);
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .jump-pill:hover,
+    .jump-pill.active {
+      background: rgba(212, 175, 55, 0.22);
+      color: var(--gold-light);
+    }
+
+    .vault-hero {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .vault-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .vault-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-margin-top: 72px;
+    }
+
+    .vault-section-heading {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .vault-section-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.15rem, 7.5vw, 2.9rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.08;
+      text-shadow: 0 5px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .vault-section-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .section-divider-mobile {
+      width: min(220px, 60%);
+      margin: 2px auto 0;
+    }
+
+    .shuffle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      background: rgba(30, 4, 9, 0.45);
+      color: rgba(237, 211, 130, 0.88);
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .shuffle-btn:hover {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .shuffle-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .gallery-header {
+      margin-bottom: 10px;
+    }
+
+    .gallery-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.5rem, 9.5vw, 3.7rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.08;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .gallery-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.98rem, 3.5vw, 1.1rem);
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .polaroid-stage {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: clamp(360px, 50vh, 438px);
+      margin: 12px auto 14px;
+      perspective: 1200px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .polaroid-card {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: min(308px, 82vw);
+      height: fit-content;
+      padding: 12px 12px 18px;
+      border-radius: 6px;
+      background: linear-gradient(175deg, #fbf7f0 0%, var(--cream) 55%, #eee3d2 100%);
+      color: var(--ink);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      transform-origin: center 65%;
+      cursor: grab;
+      transition:
+        transform 0.5s var(--ease-luxury),
+        opacity 0.45s var(--ease-luxury),
+        box-shadow 0.3s ease;
+    }
+
+    .polaroid-card.is-current,
+    .polaroid-card.dragging {
+      will-change: transform, opacity;
+    }
+
+    .polaroid-card.dragging {
+      cursor: grabbing;
+      transition: none;
+    }
+
+    /* Subtle antique gold tape at top of active polaroid */
+    .polaroid-card::before {
+      content: '';
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 74px;
+      height: 22px;
+      transform: translateX(-50%) rotate(-1.5deg);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.52), rgba(237, 211, 130, 0.36));
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .polaroid-card.is-current:hover {
+      box-shadow: 0 36px 85px rgba(8, 1, 3, 0.65), 0 0 0 1px rgba(212, 175, 55, 0.45);
+    }
+
+    .polaroid-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.25;
+      overflow: hidden;
+      background: #2b070e;
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 1px rgba(58, 11, 20, 0.14);
+    }
+
+    .polaroid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      transition: transform 0.8s var(--ease-luxury);
+    }
+
+    .polaroid-card.is-current:hover .polaroid-photo-wrap img {
+      transform: scale(1.045);
+    }
+
+    .polaroid-meta {
+      padding: 12px 6px 2px;
+      text-align: center;
+    }
+
+    .polaroid-stamp {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.54rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(110, 42, 52, 0.72);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      margin-bottom: 5px;
+    }
+
+    .polaroid-actions {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .polaroid-mini-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(237, 211, 130, 0.48);
+      background: rgba(24, 3, 7, 0.78);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .polaroid-mini-btn:hover {
+      transform: scale(1.08);
+      background: rgba(74, 13, 24, 0.8);
+      border-color: var(--gold-light);
+    }
+
+    .polaroid-mini-btn.liked {
+      background: rgba(166, 28, 52, 0.88);
+      border-color: #f4b4bf;
+      color: #ffe3e8;
+    }
+
+    .polaroid-mini-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .heart-burst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.4);
+      font-size: 2.8rem;
+      color: #ffccd5;
+      filter: drop-shadow(0 6px 18px rgba(166, 28, 52, 0.65));
+      pointer-events: none;
+      opacity: 0;
+      z-index: 5;
+    }
+
+    .heart-burst.pop {
+      animation: heartPop 0.85s var(--ease-luxury) forwards;
+    }
+
+    @keyframes heartPop {
+      0% { transform: translate(-50%, -45%) scale(0.4); opacity: 0; }
+      35% { transform: translate(-50%, -55%) scale(1.2); opacity: 1; }
+      100% { transform: translate(-50%, -85%) scale(0.95); opacity: 0; }
+    }
+
+    .polaroid-month {
+      font-family: var(--font-script);
+      font-size: 2.05rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+
+    .polaroid-caption {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      line-height: 1.42;
+      color: var(--ink-soft);
+      min-height: 2.8em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Polaroid navigation controls */
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .nav-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(30, 4, 9, 0.45);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-circle:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-light);
+      transform: scale(1.06);
+    }
+
+    .nav-circle:active {
+      transform: scale(0.95);
+    }
+
+    .nav-circle svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .gallery-counter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 90px;
+    }
+
+    .counter-text {
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      letter-spacing: 0.26em;
+      color: var(--gold-light);
+    }
+
+    .dots-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(247, 241, 232, 0.24);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.3s var(--ease-luxury), border-radius 0.3s ease, background 0.3s ease;
+    }
+
+    .dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    /* ============================================================
+       SCREEN 4: VELVET BOW LOVE LETTER & MUSIC PLAYER
+       ============================================================ */
+    #screen-letter .screen-inner {
+      max-width: 480px;
+      padding: 10px 0 18px;
+    }
+
+    .top-nav-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .text-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: rgba(237, 211, 130, 0.78);
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 2px;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .text-link-btn:hover {
+      color: var(--gold-light);
+      transform: translateX(-2px);
+    }
+
+    .text-link-btn.replay:hover {
+      transform: translateX(0) scale(1.04);
+    }
+
+    .text-link-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Ivory Cream Stationery Card */
+    .letter-wrapper {
+      position: relative;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .letter-card {
+      position: relative;
+      width: 100%;
+      padding: 46px 30px 38px;
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.65), transparent 55%),
+        linear-gradient(168deg, #faf5ed 0%, var(--cream) 52%, #eee2d0 100%);
+      color: var(--ink);
+      text-align: left;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      overflow: hidden;
+    }
+
+    /* Wax Seal Reveal Overlay */
+    .wax-seal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(250, 244, 234, 0.94), rgba(235, 221, 200, 0.97));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.7s var(--ease-luxury), transform 0.7s var(--ease-luxury), visibility 0.7s;
+    }
+
+    .letter-card.is-unsealed .wax-seal-overlay {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid rgba(237, 211, 130, 0.68);
+      background:
+        radial-gradient(circle at 34% 28%, #a6243d 0%, #5e0e1e 58%, #340610 100%);
+      color: var(--gold-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        0 14px 30px rgba(43, 7, 14, 0.42),
+        inset 0 0 0 6px rgba(212, 175, 55, 0.22),
+        inset 0 3px 8px rgba(255, 210, 218, 0.25);
+      transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s ease;
+      animation: goldPulse 2.6s ease-in-out infinite;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06) rotate(-3deg);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.95);
+    }
+
+    .wax-seal-monogram {
+      font-family: var(--font-script);
+      font-size: 2rem;
+      line-height: 1;
+      color: #f6e19b;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .wax-seal-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .wax-seal-hint {
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(58, 11, 20, 0.62);
+    }
+
+    .letter-card:not(.is-unsealed) .letter-body p {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .letter-card.is-unsealed .letter-body p {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.8s var(--ease-luxury), transform 0.8s var(--ease-luxury);
+    }
+
+    .letter-card.is-unsealed .letter-body p:nth-child(2) { transition-delay: 0.2s; }
+    .letter-card.is-unsealed .letter-body p:nth-child(3) { transition-delay: 0.4s; }
+
+    /* ============================================================
+       CREATIVE EXTRAS: 2027 PROMISES FLIP CARDS & WISH CAPSULE
+       ============================================================ */
+    .extras-section {
+      width: 100%;
+      margin-top: 42px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+      scroll-margin-top: 72px;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 156px;
+      perspective: 1000px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 156px;
+      transform-style: preserve-3d;
+      transition: transform 0.72s var(--ease-luxury);
+    }
+
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+    }
+
+    .flip-front {
+      background: linear-gradient(155deg, rgba(255, 245, 232, 0.08), rgba(43, 7, 14, 0.65));
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--cream);
+    }
+
+    .flip-front-icon {
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.4));
+    }
+
+    .flip-front-label {
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: var(--cream);
+    }
+
+    .flip-front-tap {
+      font-family: var(--font-sans);
+      font-size: 0.54rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(237, 211, 130, 0.68);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(168deg, #faf5ed 0%, var(--cream) 55%, #eee1ce 100%);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--ink);
+    }
+
+    .flip-back p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    /* Wish Capsule */
+    .wish-capsule {
+      width: 100%;
+      max-width: 640px;
+      margin: 34px auto 0;
+      padding: 24px 20px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 245, 232, 0.07), rgba(22, 3, 7, 0.58));
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+      text-align: center;
+    }
+
+    .wish-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .wish-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      background: rgba(16, 2, 5, 0.5);
+      color: var(--cream);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wish-input::placeholder {
+      color: rgba(247, 241, 232, 0.45);
+      font-style: italic;
+    }
+
+    .wish-input:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+
+    .wish-submit {
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(74, 13, 24, 0.72));
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .wish-submit:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .wish-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .wish-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(250, 244, 234, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--cream);
+      line-height: 1.4;
+    }
+
+    .wish-item span.wish-spark {
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .wish-remove {
+      background: none;
+      border: none;
+      color: rgba(247, 241, 232, 0.42);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .wish-remove:hover {
+      color: var(--danger);
+    }
+
+    /* Fullscreen Memory Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(12, 1, 4, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-luxury), visibility 0.35s;
+    }
+
+    .lightbox-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 14px 14px 20px;
+      border-radius: 12px;
+      background: linear-gradient(175deg, #fbf7f0 0%, var(--cream) 55%, #eee3d2 100%);
+      color: var(--ink);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72);
+      text-align: center;
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.4s var(--ease-luxury);
+    }
+
+    .lightbox-backdrop.open .lightbox-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .lightbox-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #2b070e;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(237, 211, 130, 0.55);
+      background: rgba(24, 3, 7, 0.72);
+      color: var(--cream);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .lightbox-detail {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: rgba(58, 11, 20, 0.78);
+    }
+
+    @media (min-width: 900px) {
+      .flip-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wish-form {
+        flex-direction: column;
+      }
+      .flip-card,
+      .flip-inner {
+        min-height: 146px;
+      }
+    }
+
+    /* Delicate double gold stationery frame */
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* Draped corner ribbon stripe underneath the bow */
+    .corner-ribbon-band {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 148px;
+      height: 148px;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .corner-ribbon-band::before,
+    .corner-ribbon-band::after {
+      content: '';
+      position: absolute;
+      background: linear-gradient(135deg, #691223 0%, #3d0813 52%, #240309 100%);
+      box-shadow: 0 5px 14px rgba(24, 2, 7, 0.42);
+    }
+
+    /* Diagonal silk band top-left */
+    .corner-ribbon-band::before {
+      top: 22px;
+      left: -38px;
+      width: 170px;
+      height: 18px;
+      transform: rotate(-45deg);
+      border-top: 1px solid rgba(237, 211, 130, 0.22);
+      border-bottom: 1px solid rgba(237, 211, 130, 0.22);
+    }
+
+    /* Soft velvet sheen */
+    .corner-ribbon-band::after {
+      top: 26px;
+      left: -38px;
+      width: 170px;
+      height: 6px;
+      transform: rotate(-45deg);
+      background: linear-gradient(90deg, transparent, rgba(190, 56, 80, 0.48), transparent);
+      box-shadow: none;
+    }
+
+    /* Realistic SVG Velvet Bow */
+    .velvet-bow {
+      position: absolute;
+      top: -22px;
+      left: -20px;
+      width: 128px;
+      height: 118px;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 14px rgba(20, 2, 6, 0.42));
+      transform: rotate(-10deg);
+    }
+
+    .letter-date {
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(58, 11, 20, 0.48);
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    .letter-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.15rem, 8vw, 2.75rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      padding-left: 22px;
+    }
+
+    .letter-body {
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-body p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.06rem, 3.8vw, 1.18rem);
+      line-height: 1.72;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 120px;
+      margin: 22px 0 14px auto;
+    }
+
+    .letter-divider::before {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.65));
+    }
+
+    .letter-signature-wrap {
+      text-align: right;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-signoff-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .letter-signature {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       MINIMALIST "MY FAVORITE SONG" AUDIO PLAYER
+       ============================================================ */
+    .music-player {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 245, 232, 0.08), rgba(22, 3, 7, 0.62));
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .play-btn {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.72);
+      background: linear-gradient(145deg, #5a101f, #2b070e);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 235, 185, 0.25);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+      border-color: #f6e29a;
+    }
+
+    .play-btn:active {
+      transform: scale(0.95);
+    }
+
+    .play-btn.playing::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      animation: ringRipple 2s ease-out infinite;
+    }
+
+    @keyframes ringRipple {
+      0% { transform: scale(0.94); opacity: 0.75; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+
+    .play-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .track-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .track-label {
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.86;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 11px;
+      opacity: 0.4;
+      transition: opacity 0.3s ease;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 2px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold-light);
+    }
+
+    .music-player.is-playing .eq-bars {
+      opacity: 1;
+    }
+
+    .music-player.is-playing .eq-bars span:nth-child(1) { animation: eq 0.9s ease-in-out infinite; }
+    .music-player.is-playing .eq-bars span:nth-child(2) { animation: eq 0.7s ease-in-out infinite 0.15s; }
+    .music-player.is-playing .eq-bars span:nth-child(3) { animation: eq 1.1s ease-in-out infinite 0.3s; }
+    .music-player.is-playing .eq-bars span:nth-child(4) { animation: eq 0.8s ease-in-out infinite 0.2s; }
+
+    @keyframes eq {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    .track-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.06rem;
+      color: var(--cream);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 9px;
+    }
+
+    .progress-wrap {
+      position: relative;
+      width: 100%;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(247, 241, 232, 0.18);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
+      transition: width 0.18s linear;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.6rem;
+      color: rgba(247, 241, 232, 0.5);
+      margin-top: 2px;
+    }
+
+    /* Footer watermark */
+    .footer-sign {
+      margin-top: 18px;
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(247, 241, 232, 0.34);
+    }
+
+    /* Responsive refinements */
+    /* Performance & layout tuning for phones, tablets, laptops & desktops */
+    @media (max-width: 768px), (hover: none) {
+      .grain-overlay {
+        display: none;
+      }
+      .floating-sound-btn,
+      .floating-lang-btn,
+      .time-unit,
+      .btn-gold,
+      .nav-circle,
+      .shuffle-btn,
+      .music-player,
+      .vault-jump-group,
+      .flip-front,
+      .wish-capsule,
+      .wax-seal-overlay {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .floating-sound-btn,
+      .floating-lang-btn {
+        background: rgba(28, 4, 9, 0.88);
+      }
+      .time-unit {
+        background: linear-gradient(180deg, rgba(64, 14, 24, 0.72), rgba(24, 4, 8, 0.86));
+      }
+      .vault-jump-group {
+        background: rgba(24, 4, 8, 0.86);
+      }
+      .music-player,
+      .wish-capsule {
+        background: linear-gradient(155deg, rgba(58, 12, 22, 0.86), rgba(22, 3, 7, 0.92));
+      }
+      .flip-front {
+        background: linear-gradient(155deg, rgba(64, 14, 24, 0.84), rgba(28, 5, 10, 0.92));
+      }
+      .wax-seal-overlay {
+        background: linear-gradient(165deg, rgba(250, 244, 234, 0.98), rgba(235, 221, 200, 0.99));
+      }
+      .modal-backdrop,
+      .lightbox-backdrop {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(12, 1, 4, 0.88);
+      }
+      .polaroid-card {
+        box-shadow: 0 16px 36px rgba(8, 1, 3, 0.45);
+      }
+      .letter-card {
+        box-shadow: 0 18px 40px rgba(8, 1, 3, 0.45);
+      }
+      .btn-pulse,
+      .wax-seal-btn,
+      .floating-sound-btn.needs-tap {
+        animation: none;
+      }
+    }
+
+    @media (min-width: 900px) {
+      #screen-vault {
+        padding-top: max(72px, env(safe-area-inset-top));
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+      .vault-grid {
+        grid-template-columns: minmax(340px, 0.92fr) minmax(380px, 1.08fr);
+        gap: 44px;
+        align-items: center;
+      }
+      .section-divider-mobile {
+        display: none;
+      }
+      .polaroid-stage {
+        height: 446px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      #screen-vault .screen-inner {
+        max-width: 1120px;
+      }
+      .vault-grid {
+        gap: 56px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .screen {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .floating-sound-btn {
+        padding: 6px 12px;
+        font-size: 0.56rem;
+        letter-spacing: 0.14em;
+      }
+      .vault-topbar {
+        justify-content: center;
+      }
+      .countdown-grid {
+        gap: 7px;
+      }
+      .time-unit {
+        padding: 13px 4px 11px;
+        border-radius: 13px;
+      }
+      .gallery-controls {
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+      .nav-circle {
+        width: 44px;
+        height: 44px;
+      }
+      .polaroid-stage {
+        height: clamp(350px, 52vh, 410px);
+      }
+      .polaroid-month {
+        font-size: 1.85rem;
+      }
+      .polaroid-caption {
+        font-size: 0.96rem;
+      }
+      .letter-card {
+        padding: 46px 22px 30px;
+      }
+      .letter-title {
+        padding-left: 30px;
+        font-size: clamp(1.95rem, 7.6vw, 2.35rem);
+      }
+      .velvet-bow {
+        width: 108px;
+        height: 100px;
+        top: -18px;
+        left: -16px;
+      }
+      .music-player {
+        padding: 13px 14px;
+        gap: 12px;
+      }
+      .play-btn {
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    @media (max-width: 375px) {
+      .polaroid-stage {
+        height: 345px;
+      }
+      .letter-title {
+        padding-left: 26px;
+      }
+      .jump-pill {
+        padding: 7px 10px;
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.25s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Atmospheric layers -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Language Toggle (EN / عربي) -->
+  <button type="button" class="floating-lang-btn" id="floatingLangBtn" aria-label="Switch language">
+    <span aria-hidden="true">🌐</span>
+    <span id="floatingLangLabel">عربي</span>
+  </button>
+
+  <!-- Floating Sound Toggle (visible on every screen) -->
+  <button type="button" class="floating-sound-btn" id="floatingSoundBtn" aria-label="Toggle music">
+    <span class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span id="floatingSoundLabel">Sound On</span>
+  </button>
+
+  <main class="app-shell">
+    <!-- ======================================================
+         SCREEN 1: 2027 NEW YEAR COUNTDOWN LOCK SCREEN
+         ====================================================== -->
+    <section id="screen-countdown" class="screen active" aria-label="New Year 2027 Countdown">
+      <div class="lock-halo" aria-hidden="true"></div>
+      <div class="screen-inner">
+        <p class="eyebrow" id="lockCoupleNames"></p>
+        <div class="gold-rule" aria-hidden="true"><span class="gold-diamond"></span></div>
+
+        <h1 class="lock-year">2027</h1>
+        <h2 class="lock-title">New Year Countdown</h2>
+
+        <div class="countdown-grid" role="timer" aria-live="polite">
+          <div class="time-unit">
+            <div class="time-value" id="cd-days">00</div>
+            <div class="time-label">Days</div>
+          </div>
+          <div class="time-unit">
+            <div class="time-value" id="cd-hours">00</div>
+            <div class="time-label">Hours</div>
+          </div>
+          <div class="time-unit">
+            <div class="time-value" id="cd-minutes">00</div>
+            <div class="time-label">Minutes</div>
+          </div>
+          <div class="time-unit">
+            <div class="time-value" id="cd-seconds">00</div>
+            <div class="time-label">Seconds</div>
+          </div>
+        </div>
+
+        <p class="lock-subtitle">Come back on the night of December 31, at 12:00 AM</p>
+
+        <button type="button" class="unlock-trigger" id="openPasswordModalBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          Unlock Early with Password
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SCREEN 2: HAPPY NEW YEAR 2027 CELEBRATION
+         ====================================================== -->
+    <section id="screen-celebration" class="screen" aria-label="Happy New Year 2027 Celebration">
+      <div class="screen-inner">
+        <p class="eyebrow celebration-eyebrow" id="celebCoupleNames"></p>
+        <div class="gold-rule celebration-eyebrow" aria-hidden="true"><span class="gold-diamond"></span></div>
+
+        <h1 class="celebration-script">Happy New Year</h1>
+        <div class="celebration-year">2027</div>
+
+        <p class="celebration-copy">
+          Here’s to every quiet laugh we saved, every mile we crossed, and every midnight still waiting for us.
+        </p>
+
+        <div class="celebration-actions">
+          <button type="button" class="btn-gold btn-pulse" id="openGiftBtn">
+            Open Your Gift
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </button>
+          <p class="auto-note" id="autoAdvanceNote">Opening in a moment…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SCREEN 3: COMBINED MEMORIES & SECRET MESSAGE PAGE
+         ====================================================== -->
+    <section id="screen-vault" class="screen" aria-label="Memories and Secret Message">
+      <div class="screen-inner">
+        <div class="vault-topbar">
+          <nav class="vault-jump-group" aria-label="Jump to section">
+            <button type="button" class="jump-pill active" data-scroll-target="vaultMemoriesSection">Memories</button>
+            <button type="button" class="jump-pill" data-scroll-target="vaultLetterSection">Secret Message</button>
+            <button type="button" class="jump-pill" data-scroll-target="vaultExtrasSection">2027 Promises</button>
+          </nav>
+          <button type="button" class="text-link-btn replay" id="replayCelebrationBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            Celebrate Again
+          </button>
+        </div>
+
+        <header class="vault-hero">
+          <p class="eyebrow" id="galleryEyebrow">Our Year in Frames &amp; Words</p>
+          <h1 class="gallery-title">Memories &amp; Secret Message</h1>
+          <p class="gallery-subtitle">Every favorite photo and note together in one place</p>
+        </header>
+
+        <div class="vault-grid">
+          <!-- Column 1: Photo Memories -->
+          <div class="vault-section" id="vaultMemoriesSection">
+            <div class="vault-section-heading">
+              <h2 class="vault-section-script">Our Photo Memories</h2>
+              <p class="vault-section-sub">Swipe through our favorite chapters</p>
+            </div>
+
+            <div class="polaroid-stage" id="polaroidStage" aria-roledescription="carousel" aria-label="Memory Polaroid cards"></div>
+
+            <div class="gallery-controls">
+              <button type="button" class="nav-circle" id="prevMemoryBtn" aria-label="Previous memory">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+              </button>
+
+              <div class="gallery-counter">
+                <span class="counter-text" id="memoryCounter">01 / 06</span>
+                <div class="dots-row" id="memoryDots" role="tablist" aria-label="Memory slides"></div>
+              </div>
+
+              <button type="button" class="nav-circle" id="nextMemoryBtn" aria-label="Next memory">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+
+            <button type="button" class="shuffle-btn" id="shuffleMemoriesBtn" aria-label="Shuffle couple photos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m18 14 4 4-4 4"></path>
+                <path d="m18 2 4 4-4 4"></path>
+                <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path>
+                <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path>
+                <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path>
+              </svg>
+              Shuffle Photos
+            </button>
+
+            <div class="gold-rule section-divider-mobile" aria-hidden="true" style="margin-top:26px;">
+              <span class="gold-diamond"></span>
+            </div>
+          </div>
+
+          <!-- Column 2: Secret Message Love Letter & Music Player -->
+          <div class="vault-section" id="vaultLetterSection">
+            <div class="vault-section-heading">
+              <h2 class="vault-section-script">A Secret Message</h2>
+              <p class="vault-section-sub">Just for you, under the midnight lights</p>
+            </div>
+
+            <div class="letter-wrapper">
+              <!-- Realistic Burgundy Velvet Bow SVG -->
+              <svg class="velvet-bow" viewBox="0 0 160 148" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="velvetDark" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#6F1426" />
+                    <stop offset="48%" stop-color="#3F0813" />
+                    <stop offset="100%" stop-color="#210308" />
+                  </linearGradient>
+                  <linearGradient id="velvetLoopL" x1="0.1" y1="0" x2="0.9" y2="1">
+                    <stop offset="0%" stop-color="#8B1D33" />
+                    <stop offset="42%" stop-color="#4E0B18" />
+                    <stop offset="100%" stop-color="#220309" />
+                  </linearGradient>
+                  <linearGradient id="velvetLoopR" x1="0.9" y1="0" x2="0.1" y2="1">
+                    <stop offset="0%" stop-color="#7D182C" />
+                    <stop offset="50%" stop-color="#470916" />
+                    <stop offset="100%" stop-color="#1E0207" />
+                  </linearGradient>
+                  <radialGradient id="velvetKnot" cx="38%" cy="32%" r="70%">
+                    <stop offset="0%" stop-color="#9E243C" />
+                    <stop offset="52%" stop-color="#4A0A17" />
+                    <stop offset="100%" stop-color="#1E0207" />
+                  </radialGradient>
+                  <linearGradient id="goldEdge" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="rgba(212,175,55,0.05)" />
+                    <stop offset="50%" stop-color="rgba(237,211,130,0.48)" />
+                    <stop offset="100%" stop-color="rgba(212,175,55,0.05)" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Left Ribbon Tail -->
+                <path d="M71 74 C60 96, 46 116, 30 137 L44 130 L52 142 C63 121, 71 101, 78 79 Z" fill="url(#velvetDark)" />
+                <path d="M68 79 C59 98, 49 114, 38 129" stroke="rgba(220,90,115,0.22)" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Right Ribbon Tail -->
+                <path d="M87 74 C99 95, 114 114, 132 135 L117 128 L109 141 C98 121, 88 100, 80 79 Z" fill="url(#velvetDark)" />
+                <path d="M90 79 C100 97, 111 113, 123 127" stroke="rgba(220,90,115,0.2)" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Back Inner Shadows -->
+                <ellipse cx="47" cy="59" rx="22" ry="12" transform="rotate(-18 47 59)" fill="#180206" opacity="0.5" />
+                <ellipse cx="111" cy="59" rx="22" ry="12" transform="rotate(18 111 59)" fill="#180206" opacity="0.5" />
+
+                <!-- Left Velvet Loop -->
+                <path d="M77 62 C55 32, 16 20, 12 46 C9 68, 38 82, 74 68 Z" fill="url(#velvetLoopL)" stroke="url(#goldEdge)" stroke-width="0.9" />
+                <path d="M69 61 C50 40, 25 34, 21 49 C19 61, 41 70, 69 64" fill="rgba(180,45,72,0.22)" />
+                <path d="M72 62 C53 47, 30 43, 21 51" stroke="rgba(255,180,192,0.18)" stroke-width="1.4" stroke-linecap="round" />
+
+                <!-- Right Velvet Loop -->
+                <path d="M83 62 C105 32, 144 20, 148 46 C151 68, 122 82, 86 68 Z" fill="url(#velvetLoopR)" stroke="url(#goldEdge)" stroke-width="0.9" />
+                <path d="M91 61 C110 40, 135 34, 139 49 C141 61, 119 70, 91 64" fill="rgba(180,45,72,0.2)" />
+                <path d="M88 62 C107 47, 130 43, 139 51" stroke="rgba(255,180,192,0.16)" stroke-width="1.4" stroke-linecap="round" />
+
+                <!-- Center Gathered Knot -->
+                <rect x="65" y="48" width="30" height="30" rx="11" fill="url(#velvetKnot)" stroke="rgba(237,211,130,0.34)" stroke-width="0.8" />
+                <path d="M70 57 C76 54, 84 54, 90 57" stroke="rgba(255,190,200,0.24)" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M70 69 C76 72, 84 72, 90 69" stroke="rgba(20,2,6,0.45)" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+
+              <article class="letter-card" id="letterCard">
+                <div class="wax-seal-overlay" id="waxSealOverlay">
+                  <button type="button" class="wax-seal-btn" id="unsealBtn" aria-label="Break wax seal to read secret message">
+                    <span class="wax-seal-monogram" id="waxMonogram">E&amp;J</span>
+                  </button>
+                  <p class="wax-seal-caption">Sealed with love until midnight</p>
+                  <span class="wax-seal-hint">Tap the wax seal to open</span>
+                </div>
+
+                <div class="corner-ribbon-band" aria-hidden="true"></div>
+
+                <div class="letter-date">December 31, 2026 &bull; Midnight</div>
+                <h2 class="letter-title" id="letterTitle"></h2>
+                <div class="letter-body" id="letterBody"></div>
+
+                <div class="letter-divider" aria-hidden="true">
+                  <span class="gold-diamond"></span>
+                </div>
+                <div class="letter-signature-wrap">
+                  <div class="letter-signoff-note">Always yours,</div>
+                  <div class="letter-signature" id="letterSignature"></div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Minimalist "My Favorite Song" Audio Player -->
+            <div class="music-player" id="musicPlayer">
+              <button type="button" class="play-btn" id="playPauseBtn" aria-label="Play song">
+                <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-left:2px;">
+                  <polygon points="6,4 20,12 6,20"></polygon>
+                </svg>
+                <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;">
+                  <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                  <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                </svg>
+              </button>
+
+              <div class="track-info">
+                <div class="track-header">
+                  <span class="track-label">My Favorite Song</span>
+                  <span class="eq-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </span>
+                </div>
+                <div class="track-title" id="songTitle"></div>
+
+                <div class="progress-wrap" id="progressBar" role="slider" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                  <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                  </div>
+                </div>
+                <div class="time-row">
+                  <span id="currentTime">0:00</span>
+                  <span id="totalTime">2:15</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Creative Extras: 2027 Promises Flip Cards & Wish Capsule -->
+        <section class="extras-section" id="vaultExtrasSection" aria-label="2027 Promises and Wish Capsule">
+          <div class="vault-section-heading">
+            <p class="eyebrow">Four Little Envelopes</p>
+            <h2 class="vault-section-script">Our 2027 Promises</h2>
+            <p class="vault-section-sub">Tap each card to flip it open</p>
+          </div>
+
+          <div class="flip-grid" id="promisesGrid"></div>
+
+          <div class="wish-capsule">
+            <p class="eyebrow">Time Capsule</p>
+            <h3 class="vault-section-script" style="margin-top:4px;">Seal a Wish for 2027</h3>
+            <p class="vault-section-sub">Write a dream for us to keep right here on this page</p>
+
+            <form class="wish-form" id="wishForm" autocomplete="off">
+              <input
+                type="text"
+                id="wishInput"
+                class="wish-input"
+                maxlength="140"
+                placeholder="One trip, moment, or promise for 2027…"
+                aria-label="Write a wish for 2027"
+              />
+              <button type="submit" class="wish-submit">Seal Wish</button>
+            </form>
+
+            <div class="wish-list" id="wishList" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <audio id="audioElement" preload="auto" loop></audio>
+        <p class="footer-sign" id="footerCoupleSign"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================
+       EARLY UNLOCK PASSWORD MODAL
+       ====================================================== -->
+  <div class="modal-backdrop" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="passwordModalCard">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="15" r="4"></circle>
+          <path d="m10.85 12.15 8.15-8.15"></path>
+          <path d="m16 7 2 2"></path>
+          <path d="m19 4 2 2"></path>
+        </svg>
+      </div>
+
+      <h3 class="modal-title" id="modalTitle">Unlock Our Vault</h3>
+      <p class="modal-subtitle">Enter our secret passcode to open early</p>
+
+      <form id="passwordForm" autocomplete="off">
+        <div class="password-field">
+          <input
+            type="password"
+            id="passwordInput"
+            class="password-input"
+            placeholder="Enter password"
+            aria-label="Password"
+          />
+          <button type="button" class="toggle-pw" id="togglePwBtn" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-error" id="passwordError" role="alert"></div>
+        <button type="submit" class="btn-burgundy">Unlock Gift</button>
+      </form>
+
+      <button type="button" class="hint-btn" id="hintBtn">Need a hint?</button>
+      <p class="hint-text" id="hintText"></p>
+    </div>
+  </div>
+
+  <!-- Fullscreen Memory Lightbox -->
+  <div class="lightbox-backdrop" id="memoryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxMonth">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close photo">&times;</button>
+      <img class="lightbox-photo" id="lightboxPhoto" src="" alt="" />
+      <div class="polaroid-meta">
+        <span class="polaroid-stamp" id="lightboxStamp"></span>
+        <h3 class="polaroid-month" id="lightboxMonth"></h3>
+        <p class="polaroid-caption" id="lightboxCaption" style="min-height:auto;"></p>
+        <p class="lightbox-detail" id="lightboxDetail"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ======================================================================
+       CLIENT CUSTOMIZATION — EDIT ONLY THIS CONFIG OBJECT (< 60 seconds!)
+       ====================================================================== */
+    const CONFIG = {
+      // ISO date-time string for the New Year's Eve countdown (local timezone)
+      targetDate: "2026-12-31T00:00:00",
+
+      // Early-unlock passcode (case-insensitive check is enabled below)
+      password: "2027",
+
+      // Subtle hint shown if the user taps "Need a hint?"
+      passwordHint: "The year we are stepping into together ✨",
+
+      // Couple's names displayed on lock & celebration screens
+      coupleNames: "Elena & Julian",
+      monogram: "E&J",
+
+      // Love letter title, paragraphs, and closing signature
+      letterTitle: "To My Favorite Person,",
+      letterLines: [
+        "As the final seconds of this year slip quietly into gold, all I want is to pause time for a moment and thank you for being the warmth inside every ordinary day.",
+        "You turned rainy evenings into stories worth keeping, simple drives into our favorite songs, and quiet glances into the safest home I have ever known.",
+        "Whatever 2027 brings—new cities, late-night laughter, sleepy Sunday mornings—I am endlessly grateful that my hand gets to reach for yours at midnight."
+      ],
+      letterSignature: "MY LOVE",
+
+      // Song player title & optional MP3 URL.
+      // Leave audioUrl as "" to play a soft built-in music-box lullaby preview.
+      songTitle: "Midnight Champagne (Our Song)",
+      audioUrl: "",
+
+      // Polaroid gallery memories (local generated romantic couple photos)
+      memories: [
+        {
+          month: "January",
+          stamp: "Chapter I • Winter",
+          imageUrl: "images/january.jpg",
+          caption: "Our very first midnight toast under winter stars.",
+          detail: "The balcony was freezing, the city looked like gold dust, and neither of us wanted to go back inside."
+        },
+        {
+          month: "March",
+          stamp: "Chapter II • Spring",
+          imageUrl: "images/march.jpg",
+          caption: "Coffee walks, first blossoms, and laughing until our cheeks hurt.",
+          detail: "We took the long way home on purpose just to catch the last warm light beneath the flowers."
+        },
+        {
+          month: "June",
+          stamp: "Chapter III • Summer",
+          imageUrl: "images/june.jpg",
+          caption: "Chasing golden hour by the water with the windows rolled down.",
+          detail: "Salt air, barefoot steps along the shore, and the sunset we wished we could bottle forever."
+        },
+        {
+          month: "August",
+          stamp: "Chapter IV • Stargazing",
+          imageUrl: "images/august.jpg",
+          caption: "Late-summer constellations and wishes we didn’t say out loud.",
+          detail: "Just one lantern, a woven blanket, and every quiet dream for the year ahead."
+        },
+        {
+          month: "October",
+          stamp: "Chapter V • Autumn",
+          imageUrl: "images/october.jpg",
+          caption: "Warm sweaters, amber light, and sharing the last slice of pie.",
+          detail: "Candlelight on the table, falling leaves outside the window, and nowhere else we’d rather be."
+        },
+        {
+          month: "December",
+          stamp: "Chapter VI • Midnight",
+          imageUrl: "images/december.jpg",
+          caption: "Candlelight, quiet snow, and counting down to our next chapter.",
+          detail: "Every road this year led right back to this moment with you."
+        }
+      ],
+
+      // Four 2027 flip-card promises shown on the combined vault page
+      promises: [
+        {
+          icon: "✦",
+          title: "Midnight Promise",
+          text: "To keep choosing each other in the quiet ordinary mornings just as loudly as on New Year’s Eve."
+        },
+        {
+          icon: "☾",
+          title: "Next Adventure",
+          text: "One new city, one unplanned road trip, and at least one sunrise watched together with warm coffee."
+        },
+        {
+          icon: "♡",
+          title: "Favorite Habit",
+          text: "Always saving the window seat, the warmest corner of the blanket, and the last bite for you."
+        },
+        {
+          icon: "✧",
+          title: "My 2027 Wish",
+          text: "More laughter that hurts our cheeks, softer worries, and a hundred new photos for next year’s vault."
+        }
+      ]
+    };
+
+    /* ======================================================================
+       DOM REFERENCES & STATE
+       ====================================================================== */
+    const screens = {
+      countdown: document.getElementById("screen-countdown"),
+      celebration: document.getElementById("screen-celebration"),
+      vault: document.getElementById("screen-vault")
+    };
+
+    let currentScreen = "countdown";
+    let countdownInterval = null;
+    let celebrationAutoTimer = null;
+    let hasUnlocked = false;
+    let activeMemoryIndex = 0;
+    let uiReady = false;
+
+    /* ======================================================================
+       BILINGUAL TRANSLATIONS (ENGLISH & ARABIC)
+       ====================================================================== */
+    const LANG_STORAGE_KEY = "vault_2027_lang";
+    let currentLang = "en";
+    try {
+      const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+      if (savedLang === "ar" || savedLang === "en") currentLang = savedLang;
+    } catch (_) {}
+
+    const I18N = {
+      en: {
+        toggleLabel: "عربي",
+        soundOn: "Sound On",
+        soundOff: "Sound Off",
+        tapForSound: "Tap for Sound",
+        coupleNames: "Elena & Julian",
+        lockTitle: "New Year Countdown",
+        days: "Days",
+        hours: "Hours",
+        minutes: "Minutes",
+        seconds: "Seconds",
+        lockSubtitle: "Come back on the night of December 31, at 12:00 AM",
+        unlockEarly: "Unlock Early with Password",
+        modalTitle: "Unlock Our Vault",
+        modalSubtitle: "Enter our secret passcode to open early",
+        modalPlaceholder: "Enter password",
+        modalSubmit: "Unlock Gift",
+        hintBtn: "Need a hint?",
+        hintText: "The year we are stepping into together ✨",
+        wrongPassword: "That passcode didn’t match — try again.",
+        celebTitle: "Happy New Year",
+        celebCopy: "Here’s to every quiet laugh we saved, every mile we crossed, and every midnight still waiting for us.",
+        openGift: "Open Your Gift",
+        autoAdvance: (s) => `Opening memories in ${s}s…`,
+        jumpMemories: "Memories",
+        jumpLetter: "Secret Message",
+        jumpPromises: "2027 Promises",
+        replay: "Celebrate Again",
+        vaultEyebrow: "Our Year in Frames & Words",
+        vaultTitle: "Memories & Secret Message",
+        vaultSubtitle: "Every favorite photo and note together in one place",
+        memHeading: "Our Photo Memories",
+        memSub: "Swipe through our favorite chapters",
+        shuffle: "Shuffle Photos",
+        msgHeading: "A Secret Message",
+        msgSub: "Just for you, under the midnight lights",
+        waxCaption: "Sealed with love until midnight",
+        waxHint: "Tap the wax seal to open",
+        letterDate: "December 31, 2026 • Midnight",
+        letterTitle: "To My Favorite Person,",
+        letterLines: [
+          "As the final seconds of this year slip quietly into gold, all I want is to pause time for a moment and thank you for being the warmth inside every ordinary day.",
+          "You turned rainy evenings into stories worth keeping, simple drives into our favorite songs, and quiet glances into the safest home I have ever known.",
+          "Whatever 2027 brings—new cities, late-night laughter, sleepy Sunday mornings—I am endlessly grateful that my hand gets to reach for yours at midnight."
+        ],
+        letterSignoff: "Always yours,",
+        letterSignature: "MY LOVE",
+        trackLabel: "My Favorite Song",
+        songTitle: "Midnight Champagne (Our Song)",
+        promisesEyebrow: "Four Little Envelopes",
+        promisesTitle: "Our 2027 Promises",
+        promisesSub: "Tap each card to flip it open",
+        tapToOpen: "Tap to open",
+        wishEyebrow: "Time Capsule",
+        wishTitle: "Seal a Wish for 2027",
+        wishSub: "Write a dream for us to keep right here on this page",
+        wishPlaceholder: "One trip, moment, or promise for 2027…",
+        wishSubmit: "Seal Wish",
+        memories: {
+          January: { month: "January", stamp: "Chapter I • Winter", caption: "Our very first midnight toast under winter stars.", detail: "The balcony was freezing, the city looked like gold dust, and neither of us wanted to go back inside." },
+          March: { month: "March", stamp: "Chapter II • Spring", caption: "Coffee walks, first blossoms, and laughing until our cheeks hurt.", detail: "We took the long way home on purpose just to catch the last warm light beneath the flowers." },
+          June: { month: "June", stamp: "Chapter III • Summer", caption: "Chasing golden hour by the water with the windows rolled down.", detail: "Salt air, barefoot steps along the shore, and the sunset we wished we could bottle forever." },
+          August: { month: "August", stamp: "Chapter IV • Stargazing", caption: "Late-summer constellations and wishes we didn’t say out loud.", detail: "Just one lantern, a woven blanket, and every quiet dream for the year ahead." },
+          October: { month: "October", stamp: "Chapter V • Autumn", caption: "Warm sweaters, amber light, and sharing the last slice of pie.", detail: "Candlelight on the table, falling leaves outside the window, and nowhere else we’d rather be." },
+          December: { month: "December", stamp: "Chapter VI • Midnight", caption: "Candlelight, quiet snow, and counting down to our next chapter.", detail: "Every road this year led right back to this moment with you." }
+        },
+        promises: [
+          { icon: "✦", title: "Midnight Promise", text: "To keep choosing each other in the quiet ordinary mornings just as loudly as on New Year’s Eve." },
+          { icon: "☾", title: "Next Adventure", text: "One new city, one unplanned road trip, and at least one sunrise watched together with warm coffee." },
+          { icon: "♡", title: "Favorite Habit", text: "Always saving the window seat, the warmest corner of the blanket, and the last bite for you." },
+          { icon: "✧", title: "My 2027 Wish", text: "More laughter that hurts our cheeks, softer worries, and a hundred new photos for next year’s vault." }
+        ]
+      },
+      ar: {
+        toggleLabel: "EN",
+        soundOn: "الصوت يعمل",
+        soundOff: "الصوت متوقف",
+        tapForSound: "المس لتشغيل الموسيقى",
+        coupleNames: "إيلينا و جوليان",
+        lockTitle: "العد التنازلي للعام الجديد",
+        days: "أيام",
+        hours: "ساعات",
+        minutes: "دقائق",
+        seconds: "ثوانٍ",
+        lockSubtitle: "عد إلينا ليلة ٣١ ديسمبر، الساعة ١٢:٠٠ منتصف الليل",
+        unlockEarly: "افتح مبكراً بكلمة المرور",
+        modalTitle: "افتح خزنتنا السرية",
+        modalSubtitle: "أدخل كلمة المرور السرية للفتح مبكراً",
+        modalPlaceholder: "أدخل كلمة المرور",
+        modalSubmit: "افتح الهدية",
+        hintBtn: "تحتاج تلميحاً؟",
+        hintText: "السنة التي ندخلها معاً ✨",
+        wrongPassword: "كلمة المرور غير صحيحة — حاول مرة أخرى.",
+        celebTitle: "سنة جديدة سعيدة",
+        celebCopy: "إلى كل ضحكة هادئة حفظناها، وكل طريق قطعناه معاً، وكل منتصف ليل لا يزال ينتظرنا.",
+        openGift: "افتح هديتك",
+        autoAdvance: (s) => `تُفتح الذكريات خلال ${s} ثوانٍ…`,
+        jumpMemories: "الذكريات",
+        jumpLetter: "الرسالة السرية",
+        jumpPromises: "وعود ٢٠٢٧",
+        replay: "احتفل من جديد",
+        vaultEyebrow: "عامنا في صور وكلمات",
+        vaultTitle: "الذكريات والرسالة السرية",
+        vaultSubtitle: "كل صورة مفضلة ورسالة قلبية معاً في مكان واحد",
+        memHeading: "ذكرياتنا المصوّرة",
+        memSub: "اسحب لتتصفح أجمل فصولنا",
+        shuffle: "خلط الصور عشوائياً",
+        msgHeading: "رسالة سرية",
+        msgSub: "لك أنت وحدك، تحت أضواء منتصف الليل",
+        waxCaption: "مختومة بالحب حتى منتصف الليل",
+        waxHint: "المس الختم الشمعي للفتح",
+        letterDate: "٣١ ديسمبر ٢٠٢٦ • منتصف الليل",
+        letterTitle: "إلى أحبّ الناس إلى قلبي،",
+        letterLines: [
+          "بينما تنساب آخر ثواني هذا العام بهدوء نحو بريق الذهب، كل ما أريده هو أن أوقف الزمن للحظة لأشكرك على أنك الدفء في كل يوم عادي.",
+          "لقد حوّلت الأمسيات الماطرة إلى حكايات تُحفظ، والمشاوير البسيطة إلى أغانينا المفضلة، والنظرات الهادئة إلى أأمن وطن عرفته.",
+          "ومهما حمل لنا عام ٢٠٢٧ — مدناً جديدة، وضحكات آخر الليل، وصباحات دافئة هادئة — سأظل ممتناً دوماً أن يدي تبحث عن يدك عند منتصف الليل."
+        ],
+        letterSignoff: "لك دائماً،",
+        letterSignature: "حبيبي",
+        trackLabel: "أغنيتنا المفضلة",
+        songTitle: "أغنية منتصف الليل (أغنيتنا)",
+        promisesEyebrow: "أربعة أظرف صغيرة",
+        promisesTitle: "وعودنا لعام ٢٠٢٧",
+        promisesSub: "المس كل بطاقة لتفتحها",
+        tapToOpen: "المس للفتح",
+        wishEyebrow: "كبسولة الزمن",
+        wishTitle: "اختم أمنية لعام ٢٠٢٧",
+        wishSub: "اكتب حلماً نحتفظ به معاً هنا في هذه الصفحة",
+        wishPlaceholder: "رحلة، أو لحظة، أو وعد لعام ٢٠٢٧…",
+        wishSubmit: "احفظ الأمنية",
+        memories: {
+          January: { month: "يناير", stamp: "الفصل الأول • شتاء", caption: "أول نخب لنا عند منتصف الليل تحت نجوم الشتاء.", detail: "كانت الشرفة باردة، والمدينة تتلألأ كغبار الذهب، ولم يرغب أيٌّ منا في العودة إلى الداخل." },
+          March: { month: "مارس", stamp: "الفصل الثاني • ربيع", caption: "نزهات القهوة، وأول الأزهار، والضحك حتى آلمتنا وجوهنا.", detail: "اخترنا الطريق الأطول عمداً لنستمتع بآخر ضوء دافئ تحت أزهار الربيع." },
+          June: { month: "يونيو", stamp: "الفصل الثالث • صيف", caption: "مطاردة الساعة الذهبية على الشاطئ والنوافذ مفتوحة.", detail: "نسيم البحر، وخطوات حافية على الرمل، وغروب تمنّينا لو نحفظه للأبد." },
+          August: { month: "أغسطس", stamp: "الفصل الرابع • تأمل النجوم", caption: "نجوم أواخر الصيف وأمنيات لم نقلها بصوت عالٍ.", detail: "فانوس واحد فقط، وبطانية دافئة، وكل حلم هادئ للعام القادم." },
+          October: { month: "أكتوبر", stamp: "الفصل الخامس • خريف", caption: "سترات دافئة، وضوء عنبري، ومشاركة آخر قطعة حلوى.", detail: "ضوء الشموع على الطاولة، وأوراق الخريف خلف النافذة، ولا مكان أجمل من هنا." },
+          December: { month: "ديسمبر", stamp: "الفصل السادس • منتصف الليل", caption: "أضواء الشموع، وثلج هادئ، وعدٌّ تنازلي لفصلنا القادم.", detail: "كل طريق في هذا العام قادني عائداً إلى هذه اللحظة معك." }
+        },
+        promises: [
+          { icon: "✦", title: "وعد منتصف الليل", text: "أن نواصل اختيار بعضنا في الصباحات العادية الهادئة كما نختار بعضنا ليلة رأس السنة." },
+          { icon: "☾", title: "مغامرتنا القادمة", text: "مدينة جديدة، ورحلة غير مخطط لها، وشروق شمس واحد على الأقل نشاهده معاً مع قهوة دافئة." },
+          { icon: "♡", title: "عادتي المفضلة", text: "أن أحجز لك دائماً المقعد بجانب النافذة، وأدفأ زاوية من البطانية، وآخر لقمة." },
+          { icon: "✧", title: "أمنيتي لـ ٢٠٢٧", text: "ضحكات أكثر، ومخاوف أقل، ومئة صورة جديدة نضيفها إلى خزنتنا العام القادم." }
+        ]
+      }
+    };
+
+    function t() {
+      return I18N[currentLang] || I18N.en;
+    }
+
+    function getMemText(item) {
+      const tr = t().memories && t().memories[item.month];
+      return tr ? tr : { month: item.month, stamp: item.stamp, caption: item.caption, detail: item.detail };
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "ar" ? "ar" : "en";
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      } catch (_) {}
+      const d = t();
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+      const langLabel = document.getElementById("floatingLangLabel");
+      if (langLabel) langLabel.textContent = d.toggleLabel;
+
+      document.title = `2027 — ${d.coupleNames}`;
+      document.getElementById("lockCoupleNames").textContent = d.coupleNames;
+      document.getElementById("celebCoupleNames").textContent = d.coupleNames;
+      document.getElementById("footerCoupleSign").textContent = `${d.coupleNames} • 2027`;
+      document.querySelector(".lock-title").textContent = d.lockTitle;
+
+      const timeLabels = document.querySelectorAll(".countdown-grid .time-label");
+      if (timeLabels.length === 4) {
+        timeLabels[0].textContent = d.days;
+        timeLabels[1].textContent = d.hours;
+        timeLabels[2].textContent = d.minutes;
+        timeLabels[3].textContent = d.seconds;
+      }
+
+      document.querySelector(".lock-subtitle").textContent = d.lockSubtitle;
+      const unlockBtn = document.getElementById("openPasswordModalBtn");
+      if (unlockBtn) {
+        const svg = unlockBtn.querySelector("svg");
+        unlockBtn.textContent = "";
+        if (svg) unlockBtn.appendChild(svg);
+        unlockBtn.append(" " + d.unlockEarly);
+      }
+
+      document.getElementById("modalTitle").textContent = d.modalTitle;
+      document.querySelector(".modal-subtitle").textContent = d.modalSubtitle;
+      document.getElementById("passwordInput").placeholder = d.modalPlaceholder;
+      document.querySelector(".btn-burgundy").textContent = d.modalSubmit;
+      document.getElementById("hintBtn").textContent = d.hintBtn;
+      document.getElementById("hintText").textContent = d.hintText;
+
+      document.querySelector(".celebration-script").textContent = d.celebTitle;
+      document.querySelector(".celebration-copy").textContent = d.celebCopy;
+      const openGiftBtn = document.getElementById("openGiftBtn");
+      if (openGiftBtn) {
+        const svg = openGiftBtn.querySelector("svg");
+        openGiftBtn.textContent = d.openGift + " ";
+        if (svg) openGiftBtn.appendChild(svg);
+      }
+
+      const jumpBtns = document.querySelectorAll(".jump-pill[data-scroll-target]");
+      if (jumpBtns[0]) jumpBtns[0].textContent = d.jumpMemories;
+      if (jumpBtns[1]) jumpBtns[1].textContent = d.jumpLetter;
+      if (jumpBtns[2]) jumpBtns[2].textContent = d.jumpPromises;
+
+      const replayBtn = document.getElementById("replayCelebrationBtn");
+      if (replayBtn) {
+        const svg = replayBtn.querySelector("svg");
+        replayBtn.textContent = "";
+        if (svg) replayBtn.appendChild(svg);
+        replayBtn.append(" " + d.replay);
+      }
+
+      document.getElementById("galleryEyebrow").textContent = d.vaultEyebrow;
+      document.querySelector(".vault-hero .gallery-title").textContent = d.vaultTitle;
+      document.querySelector(".vault-hero .gallery-subtitle").textContent = d.vaultSubtitle;
+
+      const memHead = document.querySelector("#vaultMemoriesSection .vault-section-script");
+      const memSub = document.querySelector("#vaultMemoriesSection .vault-section-sub");
+      if (memHead) memHead.textContent = d.memHeading;
+      if (memSub) memSub.textContent = d.memSub;
+
+      const shuffleBtn = document.getElementById("shuffleMemoriesBtn");
+      if (shuffleBtn) {
+        const svg = shuffleBtn.querySelector("svg");
+        shuffleBtn.textContent = "";
+        if (svg) shuffleBtn.appendChild(svg);
+        shuffleBtn.append(" " + d.shuffle);
+      }
+
+      const msgHead = document.querySelector("#vaultLetterSection .vault-section-script");
+      const msgSub = document.querySelector("#vaultLetterSection .vault-section-sub");
+      if (msgHead) msgHead.textContent = d.msgHeading;
+      if (msgSub) msgSub.textContent = d.msgSub;
+
+      const waxCap = document.querySelector(".wax-seal-caption");
+      const waxHint = document.querySelector(".wax-seal-hint");
+      if (waxCap) waxCap.textContent = d.waxCaption;
+      if (waxHint) waxHint.textContent = d.waxHint;
+
+      document.querySelector(".letter-date").textContent = d.letterDate;
+      document.getElementById("letterTitle").textContent = d.letterTitle;
+      const letterBody = document.getElementById("letterBody");
+      letterBody.innerHTML = "";
+      d.letterLines.forEach((line) => {
+        const p = document.createElement("p");
+        p.textContent = line;
+        letterBody.appendChild(p);
+      });
+      document.querySelector(".letter-signoff-note").textContent = d.letterSignoff;
+      document.getElementById("letterSignature").textContent = d.letterSignature;
+
+      document.querySelector(".track-label").textContent = d.trackLabel;
+      document.getElementById("songTitle").textContent = d.songTitle;
+
+      const extrasEyebrow = document.querySelector("#vaultExtrasSection .eyebrow");
+      const extrasTitle = document.querySelector("#vaultExtrasSection .vault-section-heading .vault-section-script");
+      const extrasSub = document.querySelector("#vaultExtrasSection .vault-section-heading .vault-section-sub");
+      if (extrasEyebrow) extrasEyebrow.textContent = d.promisesEyebrow;
+      if (extrasTitle) extrasTitle.textContent = d.promisesTitle;
+      if (extrasSub) extrasSub.textContent = d.promisesSub;
+
+      const wishEyebrow = document.querySelector(".wish-capsule .eyebrow");
+      const wishTitle = document.querySelector(".wish-capsule h3");
+      const wishSub = document.querySelector(".wish-capsule .vault-section-sub");
+      if (wishEyebrow) wishEyebrow.textContent = d.wishEyebrow;
+      if (wishTitle) wishTitle.textContent = d.wishTitle;
+      if (wishSub) wishSub.textContent = d.wishSub;
+      document.getElementById("wishInput").placeholder = d.wishPlaceholder;
+      document.querySelector(".wish-submit").textContent = d.wishSubmit;
+
+      // Refresh gallery, flip cards, and sound pill text in the active language once UI is initialized
+      if (uiReady) {
+        const prevIdx = activeMemoryIndex;
+        buildGallery();
+        setActiveMemory(prevIdx);
+        renderPromises();
+        const waiting = floatingSoundBtn.classList.contains("needs-tap");
+        setPlayingUI(isPlaying, waiting);
+      }
+    }
+
+    document.getElementById("floatingLangBtn").addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "ar" : "en");
+    });
+
+    // Populate CONFIG content into DOM
+    function hydrateContent() {
+      const waxMono = document.getElementById("waxMonogram");
+      if (waxMono) waxMono.textContent = CONFIG.monogram || "♥";
+      applyLanguage(currentLang);
+    }
+
+    /* ======================================================================
+       SCREEN TRANSITION ENGINE
+       ====================================================================== */
+    function goToScreen(nextKey) {
+      if (nextKey === currentScreen || !screens[nextKey]) return;
+
+      const prevEl = screens[currentScreen];
+      const nextEl = screens[nextKey];
+
+      prevEl.classList.remove("active");
+      prevEl.classList.add("exit");
+
+      nextEl.classList.remove("exit");
+      nextEl.classList.add("active");
+      nextEl.scrollTop = 0;
+
+      // Clear exit class after transition completes
+      window.setTimeout(() => {
+        prevEl.classList.remove("exit");
+      }, 950);
+
+      currentScreen = nextKey;
+
+      if (nextKey === "celebration") {
+        launchCelebrationConfetti();
+        scheduleAutoAdvance();
+      } else {
+        clearAutoAdvance();
+      }
+    }
+
+    function scheduleAutoAdvance() {
+      clearAutoAdvance();
+      const note = document.getElementById("autoAdvanceNote");
+      let secondsLeft = 7;
+      note.textContent = t().autoAdvance(secondsLeft);
+      celebrationAutoTimer = window.setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft <= 0) {
+          clearAutoAdvance();
+          goToScreen("vault");
+        } else {
+          note.textContent = t().autoAdvance(secondsLeft);
+        }
+      }, 1000);
+    }
+
+    function clearAutoAdvance() {
+      if (celebrationAutoTimer) {
+        clearInterval(celebrationAutoTimer);
+        celebrationAutoTimer = null;
+      }
+    }
+
+    /* ======================================================================
+       SCREEN 1: LIVE COUNTDOWN TIMER
+       ====================================================================== */
+    const cdEls = {
+      days: document.getElementById("cd-days"),
+      hours: document.getElementById("cd-hours"),
+      minutes: document.getElementById("cd-minutes"),
+      seconds: document.getElementById("cd-seconds")
+    };
+
+    function pad(n) {
+      return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const targetMs = new Date(CONFIG.targetDate).getTime();
+      const nowMs = Date.now();
+      const diff = targetMs - nowMs;
+
+      if (diff <= 0) {
+        cdEls.days.textContent = "00";
+        cdEls.hours.textContent = "00";
+        cdEls.minutes.textContent = "00";
+        cdEls.seconds.textContent = "00";
+
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        if (!hasUnlocked) {
+          hasUnlocked = true;
+          goToScreen("celebration");
+        }
+        return;
+      }
+
+      const days = diff / 86400000;
+      const hours = (diff % 86400000) / 3600000;
+      const minutes = (diff % 3600000) / 60000;
+      const seconds = (diff % 60000) / 1000;
+
+      cdEls.days.textContent = pad(days);
+      cdEls.hours.textContent = pad(hours);
+      cdEls.minutes.textContent = pad(minutes);
+      cdEls.seconds.textContent = pad(seconds);
+    }
+
+    function startCountdown() {
+      updateCountdown();
+      if (!hasUnlocked) {
+        countdownInterval = window.setInterval(updateCountdown, 1000);
+      }
+    }
+
+    /* ======================================================================
+       PASSWORD MODAL
+       ====================================================================== */
+    const passwordModal = document.getElementById("passwordModal");
+    const passwordModalCard = document.getElementById("passwordModalCard");
+    const passwordForm = document.getElementById("passwordForm");
+    const passwordInput = document.getElementById("passwordInput");
+    const passwordError = document.getElementById("passwordError");
+    const hintText = document.getElementById("hintText");
+
+    function openPasswordModal() {
+      passwordError.textContent = "";
+      passwordInput.value = "";
+      hintText.classList.remove("visible");
+      passwordModal.classList.add("open");
+      window.setTimeout(() => passwordInput.focus(), 180);
+    }
+
+    function closePasswordModal() {
+      passwordModal.classList.remove("open");
+    }
+
+    document.getElementById("openPasswordModalBtn").addEventListener("click", openPasswordModal);
+    document.getElementById("closeModalBtn").addEventListener("click", closePasswordModal);
+    passwordModal.addEventListener("click", (e) => {
+      if (e.target === passwordModal) closePasswordModal();
+    });
+
+    document.getElementById("togglePwBtn").addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+    });
+
+    document.getElementById("hintBtn").addEventListener("click", () => {
+      hintText.classList.toggle("visible");
+    });
+
+    passwordForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = passwordInput.value.trim().toLowerCase();
+      const expected = String(CONFIG.password).trim().toLowerCase();
+
+      if (entered === expected) {
+        hasUnlocked = true;
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        closePasswordModal();
+        goToScreen("celebration");
+      } else {
+        passwordError.textContent = t().wrongPassword;
+        passwordModalCard.classList.remove("shake");
+        // Force reflow so shake retriggers reliably
+        void passwordModalCard.offsetWidth;
+        passwordModalCard.classList.add("shake");
+        passwordInput.select();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (passwordModal.classList.contains("open")) closePasswordModal();
+        if (document.getElementById("memoryLightbox").classList.contains("open")) closeLightbox();
+      }
+      if (currentScreen === "vault") {
+        if (e.key === "ArrowRight") stepMemory(1);
+        if (e.key === "ArrowLeft") stepMemory(-1);
+      }
+    });
+
+    /* ======================================================================
+       SCREEN 2 & 3 BUTTON HANDLERS
+       ====================================================================== */
+    document.getElementById("openGiftBtn").addEventListener("click", () => {
+      clearAutoAdvance();
+      ensureAudioPlaying();
+      goToScreen("vault");
+    });
+
+    document.getElementById("replayCelebrationBtn").addEventListener("click", () => {
+      goToScreen("celebration");
+    });
+
+    // Smooth-scroll section jump pills inside combined vault page
+    const jumpPills = document.querySelectorAll(".jump-pill[data-scroll-target]");
+    jumpPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const targetId = pill.getAttribute("data-scroll-target");
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        jumpPills.forEach((p) => p.classList.toggle("active", p === pill));
+      });
+    });
+
+    /* ======================================================================
+       SCREEN 3: POLAROID GALLERY WITH SWIPE & TILT
+       ====================================================================== */
+    const polaroidStage = document.getElementById("polaroidStage");
+    const memoryDots = document.getElementById("memoryDots");
+    const memoryCounter = document.getElementById("memoryCounter");
+    const tiltAngles = [-2.4, 2.2, -1.8, 2.8, -2.1, 1.9];
+    let cardElements = [];
+
+    const LIKED_STORAGE_KEY = "vault_2027_liked_memories";
+    const WISHES_STORAGE_KEY = "vault_2027_wishes";
+    let likedMonths = new Set();
+    try {
+      const savedLikes = JSON.parse(localStorage.getItem(LIKED_STORAGE_KEY) || "[]");
+      if (Array.isArray(savedLikes)) likedMonths = new Set(savedLikes);
+    } catch (_) {}
+
+    function saveLikedMonths() {
+      try {
+        localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify([...likedMonths]));
+      } catch (_) {}
+    }
+
+    function openLightbox(item) {
+      const m = getMemText(item);
+      document.getElementById("lightboxPhoto").src = item.imageUrl;
+      document.getElementById("lightboxPhoto").alt = `${m.month}`;
+      document.getElementById("lightboxStamp").textContent = m.stamp || "";
+      document.getElementById("lightboxMonth").textContent = m.month;
+      document.getElementById("lightboxCaption").textContent = m.caption;
+      document.getElementById("lightboxDetail").textContent = m.detail || "";
+      document.getElementById("memoryLightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("memoryLightbox").classList.remove("open");
+    }
+
+    document.getElementById("lightboxCloseBtn").addEventListener("click", closeLightbox);
+    document.getElementById("memoryLightbox").addEventListener("click", (e) => {
+      if (e.target.id === "memoryLightbox") closeLightbox();
+    });
+
+    function buildGallery() {
+      polaroidStage.innerHTML = "";
+      memoryDots.innerHTML = "";
+      cardElements = [];
+
+      CONFIG.memories.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "polaroid-card";
+        card.setAttribute("aria-label", `${item.month}: ${item.caption}`);
+
+        const photoWrap = document.createElement("div");
+        photoWrap.className = "polaroid-photo-wrap";
+        const img = document.createElement("img");
+        img.src = item.imageUrl;
+        img.alt = `${item.month} memory`;
+        img.decoding = "async";
+        img.loading = index <= 1 ? "eager" : "lazy";
+        img.draggable = false;
+        photoWrap.appendChild(img);
+
+        const heartBurst = document.createElement("div");
+        heartBurst.className = "heart-burst";
+        heartBurst.setAttribute("aria-hidden", "true");
+        heartBurst.textContent = "♥";
+        photoWrap.appendChild(heartBurst);
+
+        const triggerHeart = () => {
+          heartBurst.classList.remove("pop");
+          void heartBurst.offsetWidth;
+          heartBurst.classList.add("pop");
+        };
+
+        const actions = document.createElement("div");
+        actions.className = "polaroid-actions";
+
+        const likeBtn = document.createElement("button");
+        likeBtn.type = "button";
+        likeBtn.className = "polaroid-mini-btn" + (likedMonths.has(item.month) ? " liked" : "");
+        likeBtn.setAttribute("aria-label", `Like ${item.month} memory`);
+        likeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+        likeBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        likeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (likedMonths.has(item.month)) {
+            likedMonths.delete(item.month);
+            likeBtn.classList.remove("liked");
+          } else {
+            likedMonths.add(item.month);
+            likeBtn.classList.add("liked");
+            triggerHeart();
+            const r = likeBtn.getBoundingClientRect();
+            spawnMicroSparks(r.left + r.width / 2, r.top + r.height / 2, 14);
+          }
+          saveLikedMonths();
+        });
+
+        const expandBtn = document.createElement("button");
+        expandBtn.type = "button";
+        expandBtn.className = "polaroid-mini-btn";
+        expandBtn.setAttribute("aria-label", `Open ${item.month} full view`);
+        expandBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+        expandBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        expandBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openLightbox(item);
+        });
+
+        actions.appendChild(likeBtn);
+        actions.appendChild(expandBtn);
+
+        photoWrap.addEventListener("dblclick", () => {
+          if (!likedMonths.has(item.month)) {
+            likedMonths.add(item.month);
+            likeBtn.classList.add("liked");
+            saveLikedMonths();
+          }
+          triggerHeart();
+        });
+
+        const m = getMemText(item);
+        const meta = document.createElement("div");
+        meta.className = "polaroid-meta";
+        if (m.stamp) {
+          const stampEl = document.createElement("span");
+          stampEl.className = "polaroid-stamp";
+          stampEl.textContent = m.stamp;
+          meta.appendChild(stampEl);
+        }
+        const monthEl = document.createElement("h3");
+        monthEl.className = "polaroid-month";
+        monthEl.textContent = m.month;
+        const capEl = document.createElement("p");
+        capEl.className = "polaroid-caption";
+        capEl.textContent = m.caption;
+        meta.appendChild(monthEl);
+        meta.appendChild(capEl);
+
+        card.appendChild(photoWrap);
+        card.appendChild(actions);
+        card.appendChild(meta);
+        attachSwipeHandlers(card, index);
+
+        polaroidStage.appendChild(card);
+        cardElements.push(card);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot";
+        dot.setAttribute("aria-label", `Go to ${item.month}`);
+        dot.addEventListener("click", () => setActiveMemory(index));
+        memoryDots.appendChild(dot);
+      });
+
+      setActiveMemory(0);
+    }
+
+    function setActiveMemory(index) {
+      const total = CONFIG.memories.length;
+      if (!total) return;
+      activeMemoryIndex = (index + total) % total;
+
+      cardElements.forEach((card, i) => {
+        // Compute circular shortest offset
+        let offset = i - activeMemoryIndex;
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+
+        const baseTilt = tiltAngles[i % tiltAngles.length];
+        card.classList.remove("is-current");
+
+        if (offset === 0) {
+          card.classList.add("is-current");
+          card.style.zIndex = "10";
+          card.style.opacity = "1";
+          card.style.pointerEvents = "auto";
+          card.style.transform = `translate3d(0, 0, 0) rotate(${baseTilt}deg) scale(1)`;
+        } else if (offset === 1) {
+          card.style.zIndex = "8";
+          card.style.opacity = "0.78";
+          card.style.pointerEvents = "none";
+          card.style.transform = `translate3d(26px, 12px, -40px) rotate(${baseTilt + 4.5}deg) scale(0.93)`;
+        } else if (offset === -1) {
+          card.style.zIndex = "7";
+          card.style.opacity = "0.52";
+          card.style.pointerEvents = "none";
+          card.style.transform = `translate3d(-34px, 14px, -50px) rotate(${baseTilt - 5}deg) scale(0.91)`;
+        } else if (offset === 2) {
+          card.style.zIndex = "5";
+          card.style.opacity = "0.38";
+          card.style.pointerEvents = "none";
+          card.style.transform = `translate3d(44px, 22px, -80px) rotate(${baseTilt + 7}deg) scale(0.86)`;
+        } else {
+          card.style.zIndex = "1";
+          card.style.opacity = "0";
+          card.style.pointerEvents = "none";
+          card.style.transform = `translate3d(0, 26px, -100px) rotate(0deg) scale(0.84)`;
+        }
+      });
+
+      const dots = memoryDots.querySelectorAll(".dot");
+      dots.forEach((d, i) => d.classList.toggle("active", i === activeMemoryIndex));
+      memoryCounter.textContent = `${pad(activeMemoryIndex + 1)} / ${pad(total)}`;
+    }
+
+    function stepMemory(delta) {
+      setActiveMemory(activeMemoryIndex + delta);
+    }
+
+    function attachSwipeHandlers(card, index) {
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let isDragging = false;
+
+      const onPointerDown = (e) => {
+        if (index !== activeMemoryIndex) return;
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        currentX = 0;
+        card.classList.add("dragging");
+        card.setPointerCapture(e.pointerId);
+      };
+
+      const onPointerMove = (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dy) > Math.abs(dx) * 1.4 && Math.abs(dx) < 16) return;
+        currentX = dx;
+        const baseTilt = tiltAngles[index % tiltAngles.length];
+        card.style.transform = `translate3d(${dx}px, ${Math.min(18, Math.abs(dx) * 0.08)}px, 0) rotate(${baseTilt + dx * 0.045}deg) scale(1)`;
+      };
+
+      const onPointerUp = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        card.classList.remove("dragging");
+        if (currentX < -68) {
+          stepMemory(1);
+        } else if (currentX > 68) {
+          stepMemory(-1);
+        } else {
+          setActiveMemory(activeMemoryIndex);
+        }
+      };
+
+      card.addEventListener("pointerdown", onPointerDown);
+      card.addEventListener("pointermove", onPointerMove);
+      card.addEventListener("pointerup", onPointerUp);
+      card.addEventListener("pointercancel", onPointerUp);
+    }
+
+    document.getElementById("prevMemoryBtn").addEventListener("click", () => stepMemory(-1));
+    document.getElementById("nextMemoryBtn").addEventListener("click", () => stepMemory(1));
+    document.getElementById("shuffleMemoriesBtn").addEventListener("click", () => {
+      for (let i = CONFIG.memories.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [CONFIG.memories[i], CONFIG.memories[j]] = [CONFIG.memories[j], CONFIG.memories[i]];
+      }
+      buildGallery();
+    });
+
+    /* ======================================================================
+       AUDIO PLAYER (AUTOPLAY ON OPEN + REAL MP3 + MUSIC-BOX FALLBACK)
+       ====================================================================== */
+    const audioEl = document.getElementById("audioElement");
+    const musicPlayer = document.getElementById("musicPlayer");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const floatingSoundBtn = document.getElementById("floatingSoundBtn");
+    const floatingSoundLabel = document.getElementById("floatingSoundLabel");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const currentTimeEl = document.getElementById("currentTime");
+    const totalTimeEl = document.getElementById("totalTime");
+
+    let isUsingRealAudio = Boolean(CONFIG.audioUrl && CONFIG.audioUrl.trim());
+    let isPlaying = false;
+    let userMuted = false;
+
+    // Fallback romantic music-box synthesizer state (used when audioUrl is empty)
+    const FALLBACK_DURATION = 135; // 2:15 loop
+    let fallbackElapsed = 0;
+    let fallbackTimer = null;
+    let audioCtx = null;
+    let melodyInterval = null;
+    let noteStep = 0;
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function setPlayingUI(active, waitingForGesture = false) {
+      isPlaying = active;
+      musicPlayer.classList.toggle("is-playing", active);
+      playPauseBtn.classList.toggle("playing", active);
+      playIcon.style.display = active ? "none" : "block";
+      pauseIcon.style.display = active ? "block" : "none";
+      playPauseBtn.setAttribute("aria-label", active ? "Pause song" : "Play song");
+
+      floatingSoundBtn.classList.toggle("is-playing", active);
+      floatingSoundBtn.classList.toggle("needs-tap", waitingForGesture && !active);
+      const d = t();
+      if (active) {
+        floatingSoundLabel.textContent = d.soundOn;
+        floatingSoundBtn.setAttribute("aria-label", d.soundOff);
+      } else if (waitingForGesture) {
+        floatingSoundLabel.textContent = d.tapForSound;
+        floatingSoundBtn.setAttribute("aria-label", d.tapForSound);
+      } else {
+        floatingSoundLabel.textContent = d.soundOff;
+        floatingSoundBtn.setAttribute("aria-label", d.soundOn);
+      }
+    }
+
+    if (isUsingRealAudio) {
+      audioEl.src = CONFIG.audioUrl;
+      audioEl.addEventListener("loadedmetadata", () => {
+        totalTimeEl.textContent = formatTime(audioEl.duration);
+      });
+      audioEl.addEventListener("timeupdate", () => {
+        if (!audioEl.duration) return;
+        const pct = (audioEl.currentTime / audioEl.duration) * 100;
+        progressFill.style.width = `${pct}%`;
+        progressBar.setAttribute("aria-valuenow", Math.round(pct));
+        currentTimeEl.textContent = formatTime(audioEl.currentTime);
+      });
+      audioEl.addEventListener("ended", () => {
+        setPlayingUI(false);
+        progressFill.style.width = "0%";
+        currentTimeEl.textContent = "0:00";
+      });
+      audioEl.addEventListener("error", () => {
+        isUsingRealAudio = false;
+        totalTimeEl.textContent = formatTime(FALLBACK_DURATION);
+      });
+    } else {
+      totalTimeEl.textContent = formatTime(FALLBACK_DURATION);
+    }
+
+    function playChimeNote(freq) {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        overtone.type = "triangle";
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        const overGain = audioCtx.createGain();
+        overGain.gain.setValueAtTime(0.08, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.065, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+        osc.connect(gain);
+        overtone.connect(overGain);
+        overGain.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 2.3);
+        overtone.stop(now + 2.3);
+      } catch (_) {
+        // Ignore Web Audio restrictions if unavailable
+      }
+    }
+
+    const romanticSequence = [
+      349.23, 440.00, 523.25, 659.25, 523.25, 440.00,
+      293.66, 349.23, 440.00, 523.25, 440.00, 349.23,
+      233.08, 293.66, 349.23, 440.00, 523.25, 440.00,
+      261.63, 329.63, 392.00, 523.25, 440.00, 392.00
+    ];
+
+    function startFallbackAudio() {
+      stopFallbackAudio();
+      playChimeNote(romanticSequence[noteStep % romanticSequence.length]);
+      noteStep += 1;
+
+      melodyInterval = window.setInterval(() => {
+        playChimeNote(romanticSequence[noteStep % romanticSequence.length]);
+        noteStep += 1;
+      }, 650);
+
+      fallbackTimer = window.setInterval(() => {
+        fallbackElapsed = (fallbackElapsed + 0.25) % FALLBACK_DURATION;
+        const pct = (fallbackElapsed / FALLBACK_DURATION) * 100;
+        progressFill.style.width = `${pct}%`;
+        progressBar.setAttribute("aria-valuenow", Math.round(pct));
+        currentTimeEl.textContent = formatTime(fallbackElapsed);
+      }, 250);
+    }
+
+    function stopFallbackAudio() {
+      if (melodyInterval) {
+        clearInterval(melodyInterval);
+        melodyInterval = null;
+      }
+      if (fallbackTimer) {
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+    }
+
+    function startAudioPlayback() {
+      userMuted = false;
+      if (isUsingRealAudio) {
+        audioEl.play().then(() => {
+          setPlayingUI(true, false);
+        }).catch(() => {
+          setPlayingUI(false, true);
+        });
+        return;
+      }
+
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        const resumePromise = audioCtx.state === "suspended" ? audioCtx.resume() : Promise.resolve();
+        resumePromise.then(() => {
+          if (audioCtx.state === "running") {
+            setPlayingUI(true, false);
+            startFallbackAudio();
+          } else {
+            setPlayingUI(false, true);
+          }
+        }).catch(() => {
+          setPlayingUI(false, true);
+        });
+      } catch (_) {
+        setPlayingUI(false, true);
+      }
+    }
+
+    function pauseAudioPlayback() {
+      userMuted = true;
+      if (isUsingRealAudio) {
+        audioEl.pause();
+      } else {
+        stopFallbackAudio();
+      }
+      setPlayingUI(false, false);
+    }
+
+    function toggleAudioPlayback() {
+      if (isPlaying) {
+        pauseAudioPlayback();
+      } else {
+        startAudioPlayback();
+      }
+    }
+
+    function ensureAudioPlaying() {
+      if (!isPlaying && !userMuted) {
+        startAudioPlayback();
+      }
+    }
+
+    // Attempt autoplay immediately when the link opens, and unlock on first gesture if browser blocks it
+    function setupAutoplayOnOpen() {
+      startAudioPlayback();
+
+      const unlockEvents = ["pointerdown", "touchstart", "click", "keydown"];
+      const onFirstGesture = (e) => {
+        // Ignore clicks directly on the floating sound toggle so it can toggle cleanly
+        if (e.target && e.target.closest && (e.target.closest("#floatingSoundBtn") || e.target.closest("#playPauseBtn"))) {
+          return;
+        }
+        if (!isPlaying && !userMuted) {
+          startAudioPlayback();
+        }
+        if (isPlaying || (audioCtx && audioCtx.state === "running")) {
+          unlockEvents.forEach((evt) => document.removeEventListener(evt, onFirstGesture, true));
+        }
+      };
+
+      unlockEvents.forEach((evt) => document.addEventListener(evt, onFirstGesture, true));
+    }
+
+    playPauseBtn.addEventListener("click", toggleAudioPlayback);
+    floatingSoundBtn.addEventListener("click", toggleAudioPlayback);
+
+    progressBar.addEventListener("click", (e) => {
+      const rect = progressBar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      if (isUsingRealAudio && audioEl.duration) {
+        audioEl.currentTime = ratio * audioEl.duration;
+      } else {
+        fallbackElapsed = ratio * FALLBACK_DURATION;
+        progressFill.style.width = `${ratio * 100}%`;
+        currentTimeEl.textContent = formatTime(fallbackElapsed);
+      }
+    });
+
+    /* ======================================================================
+       AMBIENT FALLING SNOW / CHAMPAGNE SPARKLE DUST CANVAS
+       ====================================================================== */
+    const ambientCanvas = document.getElementById("ambientCanvas");
+    const ambCtx = ambientCanvas.getContext("2d");
+    let ambW = 0;
+    let ambH = 0;
+    let dustParticles = [];
+
+    const isLowPowerDevice = () => window.matchMedia("(max-width: 768px), (hover: none)").matches;
+    let ambientAnimId = null;
+
+    function resizeCanvases() {
+      const lowPower = isLowPowerDevice();
+      const dpr = lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      ambW = window.innerWidth;
+      ambH = window.innerHeight;
+      ambientCanvas.width = ambW * dpr;
+      ambientCanvas.height = ambH * dpr;
+      ambCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      confettiCanvas.width = ambW * dpr;
+      confettiCanvas.height = ambH * dpr;
+      confCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createDustParticle(randomY = true) {
+      const isGold = Math.random() < 0.36;
+      return {
+        x: Math.random() * ambW,
+        y: randomY ? Math.random() * ambH : -10,
+        r: isGold ? Math.random() * 1.9 + 0.7 : Math.random() * 2.1 + 0.6,
+        vy: Math.random() * 0.42 + 0.16,
+        vx: (Math.random() - 0.5) * 0.25,
+        phase: Math.random() * Math.PI * 2,
+        twinkleSpeed: Math.random() * 0.02 + 0.008,
+        alpha: Math.random() * 0.48 + 0.18,
+        color: isGold ? "237, 211, 130" : "247, 241, 232"
+      };
+    }
+
+    function initAmbientDust() {
+      const lowPower = isLowPowerDevice();
+      const count = lowPower
+        ? 22
+        : Math.min(48, Math.max(28, Math.floor((window.innerWidth * window.innerHeight) / 22000)));
+      dustParticles = Array.from({ length: count }, () => createDustParticle(true));
+    }
+
+    function animateAmbientDust() {
+      if (document.hidden) {
+        ambientAnimId = null;
+        return;
+      }
+      ambCtx.clearRect(0, 0, ambW, ambH);
+      for (let i = 0; i < dustParticles.length; i++) {
+        const p = dustParticles[i];
+        p.phase += p.twinkleSpeed;
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.phase) * 0.18;
+
+        if (p.y > ambH + 12) {
+          Object.assign(p, createDustParticle(false));
+        }
+        if (p.x > ambW + 12) p.x = -10;
+        if (p.x < -12) p.x = ambW + 10;
+
+        const opacity = p.alpha * (0.55 + 0.45 * Math.sin(p.phase));
+        ambCtx.beginPath();
+        ambCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ambCtx.fillStyle = `rgba(${p.color}, ${opacity.toFixed(2)})`;
+        ambCtx.fill();
+      }
+      ambientAnimId = requestAnimationFrame(animateAmbientDust);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !ambientAnimId) {
+        ambientAnimId = requestAnimationFrame(animateAmbientDust);
+      }
+    });
+
+    /* ======================================================================
+       CONFETTI BURST CANVAS (GOLD, CREAM & BURGUNDY)
+       ====================================================================== */
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const confCtx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    const CONFETTI_COLORS = [
+      "#D4AF37", "#F2DA8B", "#C5982B",
+      "#F7F1E8", "#EFE1CB",
+      "#7A1629", "#540C1A", "#9B253B"
+    ];
+
+    function spawnConfettiBurst(originX, originY, count, spreadRad, baseAngle, power) {
+      for (let i = 0; i < count; i++) {
+        const angle = baseAngle + (Math.random() - 0.5) * spreadRad;
+        const speed = power * (0.45 + Math.random() * 0.85);
+        confettiPieces.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          w: Math.random() * 8 + 4.5,
+          h: Math.random() * 5 + 3,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          rotation: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.24,
+          tilt: Math.random() * Math.PI,
+          vt: Math.random() * 0.14 + 0.05,
+          life: 1,
+          decay: Math.random() * 0.0045 + 0.0032
+        });
+      }
+    }
+
+    function launchCelebrationConfetti() {
+      confettiPieces = [];
+      const cx = ambW * 0.5;
+      const cy = ambH * 0.42;
+
+      // Center champagne burst
+      spawnConfettiBurst(cx, cy, 90, Math.PI * 1.4, -Math.PI / 2, 11.5);
+      // Left & right angled cannons
+      window.setTimeout(() => {
+        spawnConfettiBurst(ambW * 0.14, ambH * 0.82, 55, Math.PI * 0.48, -Math.PI * 0.36, 13.5);
+        spawnConfettiBurst(ambW * 0.86, ambH * 0.82, 55, Math.PI * 0.48, -Math.PI * 0.64, 13.5);
+      }, 280);
+      // Gentle second sparkle burst
+      window.setTimeout(() => {
+        spawnConfettiBurst(cx, ambH * 0.26, 48, Math.PI * 1.8, Math.PI / 2, 7.5);
+      }, 1100);
+
+      if (!confettiAnimId) {
+        confettiAnimId = requestAnimationFrame(renderConfetti);
+      }
+    }
+
+    function renderConfetti() {
+      confCtx.clearRect(0, 0, ambW, ambH);
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const c = confettiPieces[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.19; // gravity
+        c.vx *= 0.985; // drag
+        c.vy *= 0.99;
+        c.rotation += c.vr;
+        c.tilt += c.vt;
+        c.life -= c.decay;
+
+        if (c.life <= 0 || c.y > ambH + 30) {
+          confettiPieces.splice(i, 1);
+          continue;
+        }
+
+        confCtx.save();
+        confCtx.translate(c.x, c.y);
+        confCtx.rotate(c.rotation);
+        confCtx.scale(1, Math.cos(c.tilt));
+        confCtx.globalAlpha = Math.max(0, c.life);
+        confCtx.fillStyle = c.color;
+        confCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        confCtx.restore();
+      }
+
+      if (confettiPieces.length > 0) {
+        confettiAnimId = requestAnimationFrame(renderConfetti);
+      } else {
+        confCtx.clearRect(0, 0, ambW, ambH);
+        confettiAnimId = null;
+      }
+    }
+
+    function spawnMicroSparks(originX, originY, count = 10) {
+      spawnConfettiBurst(originX, originY, count, Math.PI * 2, -Math.PI / 2, 4.4);
+      if (!confettiAnimId) {
+        confettiAnimId = requestAnimationFrame(renderConfetti);
+      }
+    }
+
+    // Subtle champagne sparkle burst on desktop clicks (skipped on touch to keep phone scrolling 60fps)
+    document.addEventListener("pointerdown", (e) => {
+      if (isLowPowerDevice()) return;
+      if (e.target && e.target.closest && (e.target.closest("input") || e.target.closest(".polaroid-card.is-current"))) return;
+      spawnMicroSparks(e.clientX, e.clientY, 5);
+    }, { passive: true });
+
+    /* ======================================================================
+       WAX SEAL, 2027 PROMISES FLIP CARDS & WISH CAPSULE
+       ====================================================================== */
+    // Render 2027 Promises flip cards in current language (preserving flipped state)
+    function renderPromises() {
+      const promisesGrid = document.getElementById("promisesGrid");
+      const list = t().promises || CONFIG.promises;
+      if (!promisesGrid || !Array.isArray(list)) return;
+
+      const prevFlipped = new Set();
+      promisesGrid.querySelectorAll(".flip-card").forEach((el, idx) => {
+        if (el.classList.contains("is-flipped")) prevFlipped.add(idx);
+      });
+
+      promisesGrid.innerHTML = "";
+      list.forEach((p, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isFlipped = prevFlipped.has(idx);
+        btn.className = "flip-card" + (isFlipped ? " is-flipped" : "");
+        btn.setAttribute("aria-pressed", String(isFlipped));
+        btn.innerHTML = `
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-front-icon" aria-hidden="true">${p.icon}</span>
+              <span class="flip-front-label">${p.title}</span>
+              <span class="flip-front-tap">${t().tapToOpen}</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p>${p.text}</p>
+            </div>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          const flipped = btn.classList.toggle("is-flipped");
+          btn.setAttribute("aria-pressed", String(flipped));
+          if (flipped) {
+            const r = btn.getBoundingClientRect();
+            spawnMicroSparks(r.left + r.width / 2, r.top + r.height / 2, 12);
+          }
+        });
+        promisesGrid.appendChild(btn);
+      });
+    }
+
+    function initCreativeExtras() {
+      // Wax seal reveal on Secret Message
+      const letterCard = document.getElementById("letterCard");
+      const unsealBtn = document.getElementById("unsealBtn");
+      if (letterCard && unsealBtn) {
+        unsealBtn.addEventListener("click", () => {
+          letterCard.classList.add("is-unsealed");
+          ensureAudioPlaying();
+          const r = unsealBtn.getBoundingClientRect();
+          spawnMicroSparks(r.left + r.width / 2, r.top + r.height / 2, 28);
+        });
+      }
+
+      renderPromises();
+
+      // Wish Capsule (saved in localStorage)
+      const wishForm = document.getElementById("wishForm");
+      const wishInput = document.getElementById("wishInput");
+      const wishList = document.getElementById("wishList");
+      let wishes = [];
+      try {
+        const stored = JSON.parse(localStorage.getItem(WISHES_STORAGE_KEY) || "[]");
+        if (Array.isArray(stored)) wishes = stored;
+      } catch (_) {}
+
+      const saveWishes = () => {
+        try {
+          localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(wishes));
+        } catch (_) {}
+      };
+
+      const renderWishes = () => {
+        wishList.innerHTML = "";
+        wishes.forEach((text, idx) => {
+          const row = document.createElement("div");
+          row.className = "wish-item";
+          const spark = document.createElement("span");
+          spark.className = "wish-spark";
+          spark.textContent = "✦";
+          const body = document.createElement("span");
+          body.style.flex = "1";
+          body.textContent = text;
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "wish-remove";
+          del.setAttribute("aria-label", "Remove wish");
+          del.textContent = "×";
+          del.addEventListener("click", () => {
+            wishes.splice(idx, 1);
+            saveWishes();
+            renderWishes();
+          });
+          row.appendChild(spark);
+          row.appendChild(body);
+          row.appendChild(del);
+          wishList.appendChild(row);
+        });
+      };
+
+      renderWishes();
+
+      wishForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = wishInput.value.trim();
+        if (!val) return;
+        wishes.unshift(val);
+        saveWishes();
+        renderWishes();
+        wishInput.value = "";
+        const r = wishForm.getBoundingClientRect();
+        spawnMicroSparks(r.left + r.width / 2, r.top + r.height / 2, 24);
+      });
+    }
+
+    /* ======================================================================
+       INIT
+       ====================================================================== */
+    hydrateContent();
+    buildGallery();
+    initCreativeExtras();
+    uiReady = true;
+    resizeCanvases();
+    initAmbientDust();
+    animateAmbientDust();
+    startCountdown();
+    setupAutoplayOnOpen();
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeCanvases();
+        initAmbientDust();
+      }, 150);
+    }, { passive: true });
+  </script>
+</body>
+</html>
